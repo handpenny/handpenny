@@ -39,6 +39,13 @@ jobs:
       # The run that the README describes.
       - run: npm run verify evidence/receipt.json
 
+  # The line for people who have Docker and no Node.js. It clones what is on main.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: docker run --rm node:24 sh -c "git clone https://github.com/handpenny/handpenny && cd handpenny && npm run demo && npm run verify"
+
   with-a-model:
     runs-on: ubuntu-latest
     timeout-minutes: 45
