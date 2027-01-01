@@ -104,6 +104,23 @@ npm run demo -- --speaker qwen2.5:7b --url http://localhost:11434/v1
 
 GitHub runs the second one for us each time the agent changes, and [keeps what was said](evidence/with-a-model.txt).
 
+### Two agents that meet
+
+The demo runs both agents in one program. They can also be two programs, on two computers:
+
+```sh
+npm run handpenny -- seats                                # two owners on testnet, and a file for each agent
+npm run handpenny -- serve --seat .handpenny/seller.json  # the seller's agent, at http://localhost:8787
+```
+
+And in a second terminal:
+
+```sh
+npm run handpenny -- haggle http://localhost:8787 --seat .handpenny/buyer.json
+```
+
+Or let [your own assistant](https://handpenny.github.io/handpenny-app/docs/agent/assistant.html) take one of the seats, over MCP.
+
 ### In a browser
 
 [handpenny.github.io/handpenny-app](https://handpenny.github.io/handpenny-app/) is the live site. You need no wallet. You are the buyer: set your limits, send your agent, and watch. While they talk, choose **What if my agent is hacked?** to be the thief yourself.
