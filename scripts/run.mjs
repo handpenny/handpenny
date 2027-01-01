@@ -6,8 +6,8 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const [major, minor] = process.versions.node.split(".").map(Number);
-if (major < 22 || (major === 22 && minor < 18)) {
-  console.error(`This needs Node 22.18 or later. You have ${process.versions.node}.`);
+if (major < 22 || (major === 22 && minor < 12)) {
+  console.error(`This needs Node.js 22.12 or later. You have ${process.versions.node}.`);
   process.exit(1);
 }
 
