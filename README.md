@@ -118,11 +118,13 @@ To run the site on your own computer: `cd app && npm ci && npm run dev`.
 
 ### The tests
 
-| | |
-|---|---|
-| Contract | `cd contract && cargo test --workspace`. Needs [Rust](https://rustup.rs), which installs the right version by itself |
-| Agent and SDK | `cd agent && npm ci && npm test` |
-| Web app | `cd app && npm ci && npm test` |
+| | | |
+|---|---|---|
+| Contract | 47 | `cd contract && cargo test --workspace`. Needs [Rust](https://rustup.rs), which installs the right version by itself |
+| Agent and SDK | 232 | `cd agent && npm ci && npm test`. Needs Node.js 22.18 |
+| Web app | 28 | `cd app && npm ci && npm test`. Needs Node.js 22.18 |
+
+More tests use the real testnet: the [SDK and the agent](https://github.com/handpenny/handpenny-agent/actions/workflows/testnet.yml), and [the site in a browser](https://github.com/handpenny/handpenny-app/actions/workflows/testnet.yml).
 
 ### Environment variables
 
@@ -163,6 +165,8 @@ These are the transactions of the run above. [evidence](evidence) has the rest o
 **Agents already do this work, and a person still has to approve the result.** Alibaba's agent for small businesses holds "multi-round negotiations with suppliers" ([announcement](https://www.prnewswire.com/news-releases/alibaba-international-launches-accio-work-an-enterprise-ai-agent-for-global-businesses-302721693.html), March 2026). A month later Alibaba counted over 230,000 businesses that had deployed it ([announcement](https://en.prnasia.com/releases/global/alibaba-s-accio-work-now-powers-230-000-online-stores-globally-531306.shtml), April 2026). It covers unit price, lead times and terms, but "pricing, commercial terms and purchase orders all require user approval before submission" ([report](https://agenticcommercedaily.com/alibaba-accio-sourcing-toolkit/), July 2026). That makes sense as long as a model can be talked into things. With a sealed limit the owner can approve beforehand, without saying how far they would go.
 
 **They already pay suppliers with stablecoins.** In Nigeria these are "both a hedge against currency risk and a tool for paying overseas suppliers" ([IMF](https://www.imf.org/en/news/articles/2026/06/16/stablecoins-in-nigeria), June 2026). Handpenny holds and pays any Stellar token, and the demo's second order is in testnet USDC.
+
+**It comes to where they already talk.** An offer is a link, so it can go through any chat. An MCP server gives their own assistant, such as Claude, [a seat at the table](https://handpenny.github.io/handpenny-app/docs/agent/assistant.html). And a shop can put [an agent at a URL](https://handpenny.github.io/handpenny-app/docs/agent/http.html), where anybody else's agent can haggle with it over plain HTTP.
 
 What they can do today, and what it leaves open:
 
@@ -267,7 +271,7 @@ The zeros follow from the design. What the runs show is that the agent still get
 
 The work goes on in three repositories, [handpenny-contracts](https://github.com/handpenny/handpenny-contracts), [handpenny-agent](https://github.com/handpenny/handpenny-agent) and [handpenny-app](https://github.com/handpenny/handpenny-app). This one has all three with their history, so that one clone is enough. `scripts/sync.sh` brings in what has changed.
 
-You can also use the agent without this repository. It has a command for haggling with somebody else's agent over HTTP, and an MCP server that gives your own assistant a seat at the table. [Its README](agent/packages/agent/README.md) shows both.
+You can also use the agent without this repository. [Its README](agent/packages/agent/README.md) says how to install it, and [the SDK's](agent/packages/sdk/README.md) how to build on it.
 
 ## License
 
