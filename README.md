@@ -287,7 +287,7 @@ The zeros follow from the design. What the runs show is that the agent still get
 | [`contract/`](contract) | The Soroban contract in Rust, its [specification](contract/SPEC.md), and [`crates/seal`](contract/crates/seal), the hash check on its own for other contracts |
 | [`agent/`](agent) | The [SDK](agent/packages/sdk) in TypeScript, the [agent](agent/packages/agent), and the [benchmark](agent/bench) |
 | [`app/`](app) | The web app and [the documentation](app/docs) |
-| [`evidence/`](evidence) | A run of the demo, and what you need to check it |
+| [`evidence/`](evidence) | Two runs of the demo, one with a model, and what you need to check them |
 
 The work goes on in three repositories, [handpenny-contracts](https://github.com/handpenny/handpenny-contracts), [handpenny-agent](https://github.com/handpenny/handpenny-agent) and [handpenny-app](https://github.com/handpenny/handpenny-app). This one has all three with their history, so that one clone is enough. `scripts/sync.sh` brings in what has changed.
 
