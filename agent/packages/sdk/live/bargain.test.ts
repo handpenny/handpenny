@@ -66,7 +66,7 @@ describe("a bargain on testnet", () => {
 
     const sellers = Authority.grant(seller.secret, seller.secret.limits);
     const refused = await handpenny
-      .strikeAnyway(seller.agent, offer, sellers, like)
+      .strikeAnyway(seller.agent, offer, sellers, { offer: like, authority: sellers })
       .catch((error: unknown) => error);
     if (!(refused instanceof Refused) || !refused.hash) throw refused;
     expect(refused.reason).toBe("BuyerPrice");

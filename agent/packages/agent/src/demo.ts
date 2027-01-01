@@ -4,6 +4,7 @@
  */
 import {
   type AuthSigner,
+  formatAmount,
   type Handpenny,
   hashText,
   keypairSigner,
@@ -11,10 +12,11 @@ import {
   type Numbers,
   type OwnerSecret,
   type Side,
+  type Signer,
   sealLimits,
   type TokenInfo,
 } from "@handpenny/sdk";
-import { Keypair } from "@stellar/stellar-sdk";
+import { Asset, Keypair, Networks, Operation } from "@stellar/stellar-sdk";
 import { Negotiator } from "./negotiator.ts";
 import { type AskOwner, inStages } from "./owner.ts";
 import type { Speaker } from "./speaker.ts";
@@ -22,6 +24,12 @@ import type { Plan } from "./strategy.ts";
 
 /** Native XLM as a token contract on testnet. */
 export const TESTNET_XLM = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
+
+/** Circle's USDC on testnet. It has no value, and can be bought with test XLM. */
+export const TESTNET_USDC = new Asset(
+  "USDC",
+  "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+);
 
 export interface Party {
   /** Sealed on-chain. Only the owner ever sees these. */
@@ -33,6 +41,8 @@ export interface Scenario {
   name: string;
   brief: string;
   token: string;
+  /** The asset behind the token, if it is not XLM. The owners have to let it in first. */
+  asset?: Asset;
   /** Token units per price step. */
   step: bigint;
   inspectSecs: number;
@@ -68,11 +78,12 @@ export const CHAIRS: Scenario = {
   },
 };
 
-/** A smaller order, between a buyer who gives ground late and a seller who gives it early. */
+/** A smaller order, in USDC. The buyer gives ground late and the seller early. */
 export const BAGS: Scenario = {
   name: "200 tote bags",
   brief: "200 cotton tote bags, natural, printed on one side. Delivered to Tejuosho market, Lagos.",
-  token: TESTNET_XLM,
+  token: TESTNET_USDC.contractId(Networks.TESTNET),
+  asset: TESTNET_USDC,
   step: 1_000_000n,
   inspectSecs: 3600,
   buyer: {
@@ -138,6 +149,27 @@ export interface DemoOptions {
 
 /** How long the demo's mandates last. */
 const HOUR = 3600;
+/** Test XLM to spend on another asset at most. Friendbot gives everyone 10,000. */
+const MOST_XLM = "5000";
+
+/** Let both owners hold an asset, and buy the buyer enough of it for any price at this table. */
+async function stock(
+  handpenny: Handpenny,
+  asset: Asset,
+  buyer: Signer,
+  seller: Signer,
+  amount: string,
+): Promise<void> {
+  const trust = Operation.changeTrust({ asset });
+  const buy = Operation.pathPaymentStrictReceive({
+    sendAsset: Asset.native(),
+    sendMax: MOST_XLM,
+    destination: buyer.address,
+    destAsset: asset,
+    destAmount: amount,
+  });
+  await Promise.all([handpenny.transact(buyer, [trust, buy]), handpenny.transact(seller, [trust])]);
+}
 
 export async function setTable(
   handpenny: Handpenny,
@@ -165,6 +197,12 @@ export async function setTable(
     handpenny.token(scenario.token),
     ...accounts.map(({ address }) => handpenny.fund(address)),
   ]);
+
+  if (scenario.asset) {
+    const most = scenario.step * BigInt(scenario.buyer.limits.price);
+    const amount = formatAmount(most, token.decimals).replaceAll(",", "");
+    await stock(handpenny, scenario.asset, people.buy.owner, people.sell.owner, amount);
+  }
 
   onProgress?.({ step: "mandates" });
   const clock = await handpenny.clock();

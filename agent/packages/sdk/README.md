@@ -9,7 +9,7 @@ in the browser and in Node 22.18 or later.
 It is not on npm yet. Install it from a release:
 
 ```sh
-npm install https://github.com/handpenny/handpenny-agent/releases/download/v0.2.0/handpenny-sdk-0.2.0.tgz
+npm install https://github.com/handpenny/handpenny-agent/releases/download/v0.3.0/handpenny-sdk-0.3.0.tgz
 ```
 
 ## A whole bargain
@@ -98,7 +98,8 @@ console.log(`Bargain ${id}: ${explorerLink(TESTNET, "tx", hash)}`);
 `past` reads any earlier call back from the ledger, with the terms, the slips and
 who signed them, so a bargain can be checked long after it was struck.
 `strikeAnyway` sends a strike that the contract will refuse, to leave the refusal
-on the ledger as evidence.
+on the ledger as evidence. `transact` sends ordinary Stellar operations, for
+example to let an owner's account hold USDC before the bargain.
 
 Three things to know:
 

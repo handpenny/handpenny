@@ -1,13 +1,25 @@
 /** What the client does when public servers are having a bad day. Nothing here goes online. */
-import { Account } from "@stellar/stellar-sdk";
+import { Asset, Keypair, Operation, rpc, type Transaction } from "@stellar/stellar-sdk";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Handpenny } from "../src/client.ts";
+import { Handpenny, keypairSigner } from "../src/client.ts";
 import { TESTNET } from "../src/network.ts";
 
 const ADA = "GBZXN7PIRZGNMHGA7MUUUF4GWPY5AYPV6LY4UV2GL6VJGIQRXFDNMADI";
 
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
+
+/** What a server at this ledger says about an account whose last transaction was in it. */
+const account = (ledger: number) =>
+  ({
+    latestLedger: ledger,
+    entries: [
+      {
+        lastModifiedLedgerSeq: ledger,
+        val: { type: "account", value: { seqNum: BigInt(ledger) } },
+      },
+    ],
+  }) as never;
 
 /** Run something to its end without living through its waits. */
 async function hurry<T>(work: Promise<T>): Promise<T> {
@@ -44,9 +56,9 @@ describe("Friendbot", () => {
     const handpenny = new Handpenny(TESTNET);
     const fund = vi.spyOn(handpenny.rpc, "fundAddress");
     fund.mockRejectedValue(new Error("account already funded to starting balance"));
-    vi.spyOn(handpenny.rpc, "getAccount")
-      .mockRejectedValueOnce(new Error(`Account not found: ${ADA}`))
-      .mockResolvedValue(new Account(ADA, "1"));
+    vi.spyOn(handpenny.rpc, "getLedgerEntries")
+      .mockResolvedValueOnce({ latestLedger: 1, entries: [] })
+      .mockResolvedValue(account(2));
     await hurry(handpenny.fund(ADA));
     expect(fund).toHaveBeenCalledTimes(2);
   });
@@ -54,7 +66,52 @@ describe("Friendbot", () => {
   it("fails when the account never turns up", async () => {
     const handpenny = new Handpenny(TESTNET);
     vi.spyOn(handpenny.rpc, "fundAddress").mockRejectedValue(new Error("502"));
-    vi.spyOn(handpenny.rpc, "getAccount").mockRejectedValue(new Error("Account not found"));
+    vi.spyOn(handpenny.rpc, "getLedgerEntries").mockResolvedValue({ latestLedger: 1, entries: [] });
     await expect(hurry(handpenny.fund(ADA))).rejects.toThrow("did not answer");
+  });
+});
+
+describe("a server that is a ledger behind", () => {
+  /** A client that has just had a transaction in ledger 11, and asks servers that are at 10 first. */
+  async function justWrote() {
+    const handpenny = new Handpenny(TESTNET);
+    const { rpc: server } = handpenny;
+    const read = vi.spyOn(server, "getLedgerEntries").mockResolvedValue(account(10));
+    const send = vi.spyOn(server, "sendTransaction");
+    send.mockResolvedValue({ status: "PENDING", hash: "ab" } as never);
+    vi.spyOn(server, "getTransaction").mockResolvedValue({
+      status: rpc.Api.GetTransactionStatus.SUCCESS,
+      ledger: 11,
+      resultXdr: { feeCharged: 100n },
+    } as never);
+    const write = () => {
+      const pay = { destination: ADA, asset: Asset.native(), amount: "1" };
+      return hurry(handpenny.transact(keypairSigner(Keypair.random()), [Operation.payment(pay)]));
+    };
+    await write();
+    read.mockReset().mockResolvedValueOnce(account(10)).mockResolvedValue(account(11));
+    const sent = () => (send.mock.lastCall as [Transaction])[0].sequence;
+    return { handpenny, read, write, sent };
+  }
+
+  it("is not asked what we changed", async () => {
+    const { handpenny, read } = await justWrote();
+    await hurry(handpenny.mandate(1));
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  it("is not asked what time it is", async () => {
+    const { handpenny } = await justWrote();
+    vi.spyOn(handpenny.rpc, "getLatestLedger")
+      .mockResolvedValueOnce({ sequence: 10, closeTime: "1800000000" } as never)
+      .mockResolvedValue({ sequence: 11, closeTime: "1800000005" } as never);
+    expect(await hurry(handpenny.clock())).toEqual({ ledger: 11, now: 1_800_000_005 });
+  });
+
+  it("does not make us use a sequence number twice", async () => {
+    const { write, sent } = await justWrote();
+    expect(sent()).toBe("11");
+    await write();
+    expect(sent()).toBe("12");
   });
 });

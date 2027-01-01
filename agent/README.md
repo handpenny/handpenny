@@ -27,7 +27,7 @@ The owner's limits are sealed in a [Stellar contract](https://github.com/handpen
 One command plays the whole story on testnet in about a minute. It needs Node 22.18 or later, and no keys.
 
 ```sh
-npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.2.0/handpenny-agent-0.2.0.tgz handpenny demo
+npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.0/handpenny-agent-0.3.0.tgz handpenny demo
 ```
 
 ```text

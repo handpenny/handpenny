@@ -60,7 +60,7 @@ export async function demo(speaker: Speaker, file: string): Promise<void> {
   const chairs = await goodOrder(handpenny, speaker);
 
   const { order, story } = await bags;
-  heading(`Meanwhile, a second order went wrong: ${BAGS.name}`);
+  heading(`Meanwhile, a second order went wrong: ${BAGS.name}, paid in USDC`);
   for (const [text, hash] of story) fact(text, hash && seen(hash));
 
   const receipt: DemoReceipt = {

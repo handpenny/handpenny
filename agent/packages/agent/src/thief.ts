@@ -33,7 +33,8 @@ export async function overpay(
 
   const delighted = Authority.grant(seller.secret, seller.secret.limits);
   try {
-    await handpenny.strikeAnyway(seller.agent, offer, delighted, allowed);
+    const like = { offer: allowed, authority: delighted };
+    await handpenny.strikeAnyway(seller.agent, offer, delighted, like);
   } catch (error) {
     if (error instanceof Refused) return error;
     throw error;

@@ -1,6 +1,6 @@
 {
   "name": "@handpenny/sdk",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Seal a limit, sign an offer and strike a bargain on the Handpenny contract. Runs in Node and the browser.",
   "license": "MIT",
   "type": "module",

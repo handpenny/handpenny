@@ -1,9 +1,9 @@
 The Handpenny SDK and agent, ready to install from a URL. They are not on npm yet.
 
-The demo now shows the whole story on testnet, and proves it. A thief signs 175 XLM
-with the buyer agent's real key and is refused on the ledger. Two agents haggle and
-strike. A second order goes wrong, and its owners split the money. It takes about
-a minute and needs no keys:
+The demo shows the whole story on testnet, and proves it. A thief signs 175 XLM with
+the buyer agent's real key and is refused on the ledger. Two agents haggle and strike.
+A second order, paid in testnet USDC, goes wrong, and its owners split the money. It
+takes about a minute and needs no keys:
 
 ```sh
 npx --yes --package=BASE/AGENT handpenny demo
@@ -12,9 +12,14 @@ npx --yes --package=BASE/AGENT handpenny demo
 Each demo writes a receipt. `handpenny verify` checks it against the ledger: the
 contract's code, the seals, both signatures, every slip and where the money went.
 
-In the SDK, `past` reads an earlier call back from the ledger, `code` hashes the
-code the contract runs, and `strikeAnyway` puts a refusal on the ledger. Reading
-from a busy server now waits up to about 25 seconds instead of 6.
+New since v0.2.0:
+
+- The second order in the demo is paid in Circle's testnet USDC. Before, both were in XLM.
+- `transact` sends ordinary Stellar operations, for example to let an account hold USDC.
+- Public servers are sometimes a ledger behind each other. The SDK now waits for one that
+  has seen its last write, so it no longer reads an old balance or state.
+- `strikeAnyway` takes the strike it borrows from as an offer and an authority. This
+  changes its last argument.
 
 Both packages use the contract at
 [`CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X`](https://stellar.expert/explorer/testnet/contract/CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X)

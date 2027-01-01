@@ -5,7 +5,7 @@ import {
   Account,
   Address,
   inspectAuthEntry,
-  type Keypair,
+  Keypair,
   nativeToScVal,
   Operation,
   rpc,
@@ -118,9 +118,6 @@ async function patiently<T>(ask: () => Promise<T>): Promise<T> {
     } catch (error) {
       // The server's own errors arrive as plain objects, not as `Error`s.
       const { code, message = "" } = error as { code?: unknown; message?: string };
-      if (message.startsWith("Account not found")) {
-        throw new TxFailed("This account does not exist yet. It needs some XLM first.", message);
-      }
       const ourFault = code === -32600 || code === -32601 || code === -32602;
       if (ourFault || wait > LONGEST_WAIT) {
         throw new TxFailed(
@@ -139,6 +136,8 @@ export class Handpenny {
   readonly #tokens = new Map<string, Promise<TokenInfo>>();
   /** Last write from each account. Two at once would reuse a sequence number. */
   readonly #turns = new Map<string, Promise<unknown>>();
+  /** The newest ledger that has something from us in it. */
+  #ours = 0;
 
   constructor(network: Network) {
     this.network = network;
@@ -151,8 +150,11 @@ export class Handpenny {
 
   /** The network's own idea of the time. Deadlines are measured against this. */
   async clock(): Promise<Clock> {
-    const latest = await patiently(() => this.rpc.getLatestLedger());
-    return { ledger: latest.sequence, now: Number(latest.closeTime) };
+    const { latestLedger, closeTime } = await this.#upToDate(async () => {
+      const latest = await this.rpc.getLatestLedger();
+      return { ...latest, latestLedger: latest.sequence };
+    });
+    return { ledger: latestLedger, now: Number(closeTime) };
   }
 
   async counts(): Promise<Counts> {
@@ -224,14 +226,26 @@ export class Handpenny {
   async fund(account: string): Promise<void> {
     await patiently(async () => {
       try {
-        await this.rpc.fundAddress(account);
+        this.#wrote((await this.rpc.fundAddress(account)).ledger);
       } catch (error) {
         // Friendbot is often a ledger ahead of the RPC server, and it says no to
         // an account it has funded before. All that counts is that it is there.
-        await this.rpc.getAccount(account).catch(() => {
-          throw error;
-        });
+        const [found] = (await this.rpc.getLedgerEntries(accountKey(account))).entries;
+        if (!found) throw error;
+        this.#wrote(found.lastModifiedLedgerSeq ?? 0);
       }
+    });
+  }
+
+  /** Send ordinary Stellar operations, for example to let an account hold USDC. */
+  transact(signer: Signer, operations: xdr.Operation[]): Promise<Receipt> {
+    return this.#inTurn(signer, async () => {
+      const draft = new TransactionBuilder(await this.#account(signer.address), {
+        fee: INCLUSION_FEE,
+        networkPassphrase: this.network.passphrase,
+      });
+      for (const operation of operations) draft.addOperation(operation);
+      return this.#submit(signer, draft.setTimeout(TIMEOUT).build());
     });
   }
 
@@ -331,17 +345,18 @@ export class Handpenny {
    * `Refused` with the transaction's hash, and costs the taker the fee.
    *
    * A transaction declares what it is going to touch, and the network only works
-   * that out for calls that succeed. This borrows the list from `like`, an offer
-   * between the same two mandates that the contract would take.
+   * that out for calls that succeed. This borrows the list from `like`, a strike
+   * between the same two mandates that the contract would allow.
    */
   async strikeAnyway(
     taker: Signer,
     offer: Offer,
     authority: Authority,
-    like: Offer,
+    like: { offer: Offer; authority: Authority },
   ): Promise<Receipt & { id: number }> {
     const call = this.#strikeCall(offer, authority);
-    return withId(await this.#send(taker, { ...call, like: this.#strikeCall(like, authority) }));
+    const model = this.#strikeCall(like.offer, like.authority);
+    return withId(await this.#send(taker, { ...call, like: model }));
   }
 
   /**
@@ -427,6 +442,34 @@ export class Handpenny {
 
   // ---- plumbing ----
 
+  /**
+   * Ask about something that we may have just changed. Many servers answer under
+   * one address, and some are a ledger behind the others, so wait for one that
+   * has seen everything we wrote.
+   */
+  #upToDate<T extends { latestLedger: number }>(ask: () => Promise<T>): Promise<T> {
+    return patiently(async () => {
+      const answer = await ask();
+      const { latestLedger } = answer;
+      if (latestLedger < this.#ours) throw new Error(`${latestLedger} is before ${this.#ours}`);
+      return answer;
+    });
+  }
+
+  #wrote(ledger: number) {
+    this.#ours = Math.max(this.#ours, ledger);
+  }
+
+  async #account(address: string): Promise<Account> {
+    const key = accountKey(address);
+    const [found] = (await this.#upToDate(() => this.rpc.getLedgerEntries(key))).entries;
+    if (found?.val.type !== "account") {
+      const sentence = "This account does not exist yet. It needs some XLM first.";
+      throw new TxFailed(sentence, `no account ${address}`);
+    }
+    return new Account(address, found.val.value.seqNum.toString());
+  }
+
   async #entries<T>(
     kind: StorageKind,
     ids: number[],
@@ -438,7 +481,7 @@ export class Handpenny {
     await Promise.all(
       batches.map(async (batch) => {
         const keys = batch.map((id) => this.#storageKey(kind, id));
-        const { entries } = await patiently(() => this.rpc.getLedgerEntries(...keys));
+        const { entries } = await this.#upToDate(() => this.rpc.getLedgerEntries(...keys));
         for (const { key, val } of entries) {
           if (val.type === "contractData") found.set(key.toXdr("base64"), val.value.val);
         }
@@ -453,7 +496,7 @@ export class Handpenny {
   /** An RPC server knows why a transaction failed, but forgets it after about a week. */
   async #recent(hash: string): Promise<Found | undefined> {
     const { GetTransactionStatus } = rpc.Api;
-    const found = await patiently(() => this.rpc.getTransaction(hash));
+    const found = await this.#upToDate(() => this.rpc.getTransaction(hash));
     if (found.status === GetTransactionStatus.NOT_FOUND) return undefined;
     const { envelopeXdr: envelope, ledger, createdAt } = found;
     const worked = found.status === GetTransactionStatus.SUCCESS;
@@ -488,7 +531,7 @@ export class Handpenny {
   }
 
   async #simulate(tx: Transaction): Promise<Simulated> {
-    const sim = await patiently(() => this.rpc.simulateTransaction(tx));
+    const sim = await this.#upToDate(() => this.rpc.simulateTransaction(tx));
     if (rpc.Api.isSimulationError(sim)) throw this.#explain(sim.error, sim.events);
     if (!sim.result) throw new TxFailed("The network gave no answer.", "no result");
     return { ...sim, result: sim.result };
@@ -499,14 +542,19 @@ export class Handpenny {
     return (await this.#simulate(tx)).result.retval;
   }
 
-  /** Send a transaction and wait for it. Writes from one account go one at a time. */
+  /** Call a contract and wait for it. */
   #send(signer: Signer, call: Call): Promise<Sent> {
+    return this.#inTurn(signer, () => this.#sendOnce(signer, call));
+  }
+
+  /** Writes from one account go one at a time. */
+  #inTurn(signer: Signer, write: () => Promise<Sent | Error>): Promise<Sent> {
     const before = this.#turns.get(signer.address) ?? Promise.resolve();
     const turn = before
       .catch(() => undefined)
       .then(async () => {
         for (let tries = 0; ; tries++) {
-          const sent = await this.#sendOnce(signer, call);
+          const sent = await write();
           if (!(sent instanceof Error)) return sent;
           // It failed on-chain, so nothing happened and trying again is safe. If
           // the cause is still there, simulation will name it this time.
@@ -519,13 +567,17 @@ export class Handpenny {
 
   /** Returns an error if the transaction failed on-chain, and throws if it never got there. */
   async #sendOnce(signer: Signer, call: Call): Promise<Sent | Error> {
-    const { passphrase } = this.network;
-    const source = await patiently(() => this.rpc.getAccount(signer.address));
+    const source = await this.#account(signer.address);
     const draft = this.#build(source, call);
     const sim = await this.#simulate(call.like ? this.#build(source, call.like) : draft);
     if (call.creates) this.#allowForOthers(call.creates, sim);
     if (call.like) swapNonces(sim.transactionData, call.like, call);
-    const ready = rpc.assembleTransaction(draft, sim).build();
+    return this.#submit(signer, rpc.assembleTransaction(draft, sim).build());
+  }
+
+  /** Sign a finished transaction, send it and wait for the ledger that has it. */
+  async #submit(signer: Signer, ready: Transaction): Promise<Sent | Error> {
+    const { passphrase } = this.network;
     const signed = await signer.signTransaction(ready.toXDR(), passphrase);
     const tx = TransactionBuilder.fromXDR(signed, passphrase);
 
@@ -540,6 +592,7 @@ export class Handpenny {
     }
 
     const done = await this.#settled(sent.hash, Number(ready.timeBounds?.maxTime));
+    this.#wrote(done.ledger);
     if (done.status === rpc.Api.GetTransactionStatus.FAILED) {
       const detail = done.resultXdr.toXdr("base64");
       return this.#explain(detail, done.diagnosticEventsXdr ?? [], sent.hash);
@@ -653,6 +706,11 @@ const TOKEN_ERRORS: Record<number, string> = {
 };
 
 const address = (text: string) => new Address(text).toScVal();
+
+const accountKey = (account: string) =>
+  xdr.LedgerKey.account(
+    new xdr.LedgerKeyAccount({ accountId: Keypair.fromPublicKey(account).xdrPublicKey() }),
+  );
 
 /** Each signature is good for one use. The network ticks it off under a key of its own. */
 function nonceKeys({ auth = [] }: Call): xdr.LedgerKey[] {
