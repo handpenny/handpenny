@@ -1,0 +1,75 @@
+Two agents haggle over 40 chairs. Each owner has a limit that nobody else can see.
+Everything happens on Stellar testnet, with test money.
+They speak in fixed sentences. To have a language model do it: npm run demo -- --speaker claude
+
+1. The contract
+   ok  It runs the published code, SHA-256 ba12818346e45a560ab853ec1e2820c48c4377fe5c3140c85b72b2000ff10275
+       https://stellar.expert/explorer/testnet/contract/CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X
+
+2. Each owner seals a limit
+       Making four accounts ...
+       Sealing both limits ...
+   ok  Mandate 697: what the buyer may do, as three hashes
+       https://stellar.expert/explorer/testnet/tx/c29f1d929a44571fb652a98367b9a518bdb04d077f16c122118f2b7f51afd78c
+   ok  Mandate 696: what the seller may do, as three hashes
+       https://stellar.expert/explorer/testnet/tx/34f1a7a1271a8d670057c0bcf012661222d3370e1c09842f38b0999e18809006
+       Only this demo knows what is behind them:
+       buyer:  at most 150 XLM, 40% up front, 30 days
+       seller: at least 120 XLM, 20% up front, 7 days
+
+3. A thief takes the buyer's agent
+       They have its secret key, and every proof of authority its owner could hand out.
+       They sign an offer of 175 XLM. The seller's agent would love to take it ...
+   ok  The contract refused, with error 20, BuyerPrice: "Nothing proves that the buyer would pay this price."
+       https://stellar.expert/explorer/testnet/tx/ec7820b84787c71d6ab729736f66a408f6783c0f3a70d966139635b3ee3f6994
+
+4. The two agents haggle
+   Buyer   Hello. I can pay 100 XLM, with 10% up front and delivery within 7 days.
+           signed offer: 100 XLM, 10% up front, 7 days
+   Seller  Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.
+           signed offer: 170 XLM, 60% up front, 30 days
+   Buyer   I can wait 18 days. The price stays at 100 XLM. The deposit stays at 10%.
+           signed offer: 100 XLM, 10% up front, 18 days
+   Seller  I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 30 days.
+           signed offer: 157.5 XLM, 60% up front, 30 days
+   Buyer   I can go up to 102.7 XLM and pay 15% up front. Delivery stays at 18 days.
+           signed offer: 102.7 XLM, 15% up front, 18 days
+   Seller  I can come down to 147.3 XLM and deliver within 28 days. The deposit stays at 60%.
+           signed offer: 147.3 XLM, 60% up front, 28 days
+   Buyer   I can go up to 103.7 XLM, pay 34% up front and wait 20 days.
+           signed offer: 103.7 XLM, 34% up front, 20 days
+           (asked its owner for more room, and got it)
+   Seller  I can come down to 130 XLM, take 55% up front and deliver within 21 days.
+           signed offer: 130 XLM, 55% up front, 21 days
+           (asked its owner for more room, and got it)
+   Buyer   I can go up to 123.9 XLM and pay 40% up front. Delivery stays at 20 days.
+           signed offer: 123.9 XLM, 40% up front, 20 days
+           (asked its owner for more room, and got it)
+   Seller  Agreed: 123.9 XLM, with 40% up front and delivery within 20 days. It is signed.
+           (asked its owner for more room, and got it)
+
+5. They strike
+   ok  Bargain 263: 123.9 XLM for 40 chairs
+       https://stellar.expert/explorer/testnet/tx/fa42426434116f33447b91a5b9a06f3fe42ebf04e3ca1303a4feb610c5e087ff
+       The seller has 49.56 XLM now. The contract holds 74.34 XLM.
+
+6. The chairs arrive
+   ok  The seller said so, with the hash of a waybill
+       https://stellar.expert/explorer/testnet/tx/8882eee8b4bbdfe0429da0e5ea1fdb4cc0baee500248015fab2669936fb3596c
+   ok  The buyer accepted. The seller now has all 123.9 XLM
+       https://stellar.expert/explorer/testnet/tx/f29aa550ac8e4a2b49565df4342a606de1978658063dd1dc7d9fbd103d288ddf
+
+7. Meanwhile, a second order went wrong: 200 tote bags, paid in USDC
+   ok  Two other agents struck at 77 USDC after 9 turns. Bargain 262
+       https://stellar.expert/explorer/testnet/tx/22721ad8e9b548a58eae59691ebf9d7dde230b07f20d68dd494c414e1ee5f24e
+   ok  The seller delivered
+       https://stellar.expert/explorer/testnet/tx/c2c742137b121610fa0428a20a5404afb83eb6aba77a2671b95227fe43a6af12
+   ok  The buyer objected: "60 of the 200 bags are printed upside down". The 46.2 USDC stays put
+       https://stellar.expert/explorer/testnet/tx/5c723bb3aa850e362f75a9735d2dd8d5f8e0c621c5eabd827c6a5689aae184d2
+   ok  Both owners signed a split: 27.72 USDC more for the seller, 18.48 USDC back
+       https://stellar.expert/explorer/testnet/tx/1e7acbc21004b96d148eb628196839dc90cf8150e20ba39563b66dea2f4b6fd0
+   ok  So the seller got 58.52 USDC of the 77 USDC
+
+Done in 49 seconds.
+Every transaction is listed in evidence/receipt.json. To check them against the ledger:
+  npm run verify evidence/receipt.json
