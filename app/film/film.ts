@@ -112,9 +112,14 @@ await page.getByText("signed:").nth(3).waitFor();
 
 await page.getByRole("button", { name: "What if my agent is hacked?" }).click();
 await say("What if someone steals your agent’s key? Now you are the thief, and you sign 175 XLM.");
-await page.getByRole("button", { name: "Sign it and ask the contract" }).click();
+await page.getByRole("button", { name: "Sign it and send it to the contract" }).click();
+hurry(3);
 await page.getByText("Refused.").waitFor();
 await say("The contract refuses. Nothing proves that the buyer would pay that much.", 5500);
+const theft = page.getByRole("link", { name: "Your attempt is on the ledger" });
+const refused = (await theft.getAttribute("href")) ?? "";
+await theft.hover();
+await say("The attempt is on the ledger, marked as failed. We will look at it later.");
 await page.getByRole("button", { name: "Back to the haggling" }).click();
 await show(cloth);
 
@@ -151,13 +156,11 @@ const proof = page.getByRole("link", { name: "The bargain was struck" });
 await page.getByRole("link", { name: "You paid the rest" }).scrollIntoViewIfNeeded();
 await say("Each step is a transaction that anyone can look up.");
 hurry(12);
-await page.goto((await proof.getAttribute("href")) ?? "");
-await page.getByText("Successful").waitFor();
-await page.evaluate(() => {
-  document.body.style.zoom = "1.3";
-});
-await sleep(1500);
+await lookUp((await proof.getAttribute("href")) ?? "", "Successful");
 await say("This is the handshake: one call to the contract, which also moves the money.", 6500);
+hurry(12);
+await lookUp(refused, "Failed");
+await say("And this is the theft. It carries your agent’s real signature, and it failed.", 6500);
 
 await page.goto("");
 await show(page.locator("#steps"), 60);
@@ -256,6 +259,16 @@ for (const [i, { text, speed }] of lines.entries()) {
 await cards.locator("#first").screenshot({ path: resolve(folder, "first.png") });
 await cards.locator("#last").screenshot({ path: resolve(folder, "last.png") });
 await browser.close();
+
+/** Open a transaction on the block explorer, large enough to read. */
+async function lookUp(link: string, status: string): Promise<void> {
+  await page.goto(link);
+  await page.getByText(status).first().waitFor();
+  await page.evaluate(() => {
+    document.body.style.zoom = "1.3";
+  });
+  await sleep(1500);
+}
 
 /** Drag the handle of a slider to a value, the way a hand would. */
 async function slide(slider: Locator, value: number, thumb = 26): Promise<void> {

@@ -3,14 +3,14 @@
 The agent is a command called `handpenny`. It needs [Node.js](https://nodejs.org) 22.18 or later. It is not on npm yet, so it is installed from a release:
 
 ```sh
-npm install --global https://github.com/handpenny/handpenny-agent/releases/download/v0.3.0/handpenny-agent-0.3.0.tgz
+npm install --global https://github.com/handpenny/handpenny-agent/releases/download/v0.3.1/handpenny-agent-0.3.1.tgz
 handpenny --help
 ```
 
 Or run it once without installing anything:
 
 ```sh
-npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.0/handpenny-agent-0.3.0.tgz handpenny demo
+npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.1/handpenny-agent-0.3.1.tgz handpenny demo
 ```
 
 ## See two of them haggle
@@ -104,6 +104,8 @@ Nobody needs a password for that. A code only works if it fits the seal on the c
 | `handpenny raise <url> <code>` | Send an agent more authority from its owner |
 
 `demo`, `serve` and `haggle` also take `--speaker`. See [Choose a model](models.md).
+
+All but `raise` ask the public RPC server of the Stellar Development Foundation. Add `--rpc <url>` to ask another one for testnet: because that one is down, or because you would rather check with somebody else.
 
 ## What is in a seat file
 

@@ -16,6 +16,7 @@ interface Network {
   passphrase: string;
   rpcUrl: string;
   horizonUrl: string; // remembers transactions that the RPC server has forgotten
+  friendbotUrl?: string; // makes test accounts, for `fund`
   contract: string;
   explorer: string; // without a slash at the end
 }
