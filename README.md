@@ -140,7 +140,7 @@ To run the site on your own computer: `cd app && npm ci && npm run dev`.
 | | | |
 |---|---|---|
 | Contract | 47 | `cd contract && cargo test --workspace`. Needs [Rust](https://rustup.rs), which installs the right version by itself |
-| Agent and SDK | 232 | `cd agent && npm ci && npm test`. Needs Node.js 22.18 |
+| Agent and SDK | 233 | `cd agent && npm ci && npm test`. Needs Node.js 22.18 |
 | Web app | 28 | `cd app && npm ci && npm test`. Needs Node.js 22.18 |
 
 More tests use the real testnet: the [SDK and the agent](https://github.com/handpenny/handpenny-agent/actions/workflows/testnet.yml), and [the site in a browser](https://github.com/handpenny/handpenny-app/actions/workflows/testnet.yml).
@@ -261,7 +261,7 @@ The zeros follow from the design. What the runs show is that the agent still get
 - **Nobody outside has used it yet.** Trying it with a few real traders is the next thing to do.
 - **The demo plays every part.** Buyer, seller, both agents and the thief are all the same program, with new accounts each time. There are no chairs: the waybill and the complaint are sentences, and only their hashes go on the chain.
 - **The demo's agents speak in fixed sentences** unless you give them a model. The site does the same, and lets you choose a model.
-- **We have not run it with Claude yet.** We had no key, so that speaker is only tested with made-up answers. With two open models it has run for real, many times. If a model fails, the agent falls back to its fixed sentences.
+- **We have not run it with Claude yet.** That speaker is only tested with made-up answers. With two open models it has run for real, many times. If a model fails, the agent falls back to its fixed sentences.
 - **A stolen agent can still do some harm.** A thief can strike one bargain, up to the authority the owner has given so far. They keep the deposit, and the owner gets the rest back.
 - **The contract cannot see goods.** If the buyer objects, the two owners do not agree and they named no arbiter, the money stays where it is.
 - **The packages are not on npm.** They install from a GitHub release.
