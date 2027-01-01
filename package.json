@@ -1,0 +1,14 @@
+{
+  "name": "handpenny",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "demo": "node scripts/run.mjs demo",
+    "verify": "node scripts/run.mjs verify",
+    "handpenny": "node scripts/run.mjs"
+  }
+}
