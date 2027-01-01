@@ -1,0 +1,69 @@
+# Runs the demo the way the README says, from a fresh clone, and checks it against
+# the ledger. Once more with an open model doing the talking.
+name: demo
+
+on:
+  push:
+    branches: [main]
+    paths: ["agent/**", "scripts/**", "package.json", ".github/workflows/demo.yml"]
+  schedule:
+    - cron: "43 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo
+  cancel-in-progress: false
+
+jobs:
+  demo:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22.18.0 }
+          - { os: ubuntu-latest, node: 24 }
+          - { os: macos-latest, node: 24 }
+          - { os: windows-latest, node: 24 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm run demo
+      - run: npm run verify
+      # The run that the README describes.
+      - run: npm run verify evidence/receipt.json
+
+  with-a-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MODEL: qwen2.5:7b
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      # The service it installs does not start on every runner, so run our own.
+      - run: |
+          sudo systemctl stop ollama || true
+          nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          curl -fsS --retry 30 --retry-delay 1 --retry-all-errors localhost:11434/api/version
+      - run: ollama pull "$MODEL"
+      - name: The same demo, with a model doing the talking
+        run: |
+          set -o pipefail
+          npm run demo -- --speaker "$MODEL" --url http://localhost:11434/v1 | tee demo.txt
+      - run: npm run verify
+      - uses: actions/upload-artifact@v7
+        with:
+          name: demo-with-a-model
+          path: |
+            demo.txt
+            handpenny-receipt.json
