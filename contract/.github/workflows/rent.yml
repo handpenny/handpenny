@@ -1,0 +1,20 @@
+# Pays the contract's storage rent on testnet, so that no user has to. Test XLM
+# is free, so every run makes and funds an account of its own.
+name: rent
+
+on:
+  schedule:
+    - cron: "23 4 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: stellar/stellar-cli@v30.1.0
+      - run: scripts/keep-alive.sh testnet rent-payer 120 | tee -a "$GITHUB_STEP_SUMMARY"

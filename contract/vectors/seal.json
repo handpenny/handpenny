@@ -1,0 +1,13 @@
+{
+  "about": "Hash-chain vectors shared by the contract and the SDK. Made with Python hashlib. See SPEC.md section 3.",
+  "vectors": [
+    {"bound": "at_most", "limit": 1500, "value": 1420, "max": 10000, "seed": "3014fdd1214f0a831b282d6c2282dfe80d8dc05fd18c75394a94eac9ac70467d", "slip": "696b20c558791f7c4d93a17c834d94913b99ca5221732eb4dcfc997eadb40f09", "seal": "e6970cd6ddf2c7d1173638095cf28082bef4d43695b5c5685817516305cd29bc"},
+    {"bound": "at_most", "limit": 1500, "value": 1500, "max": 10000, "seed": "c506463e8a444535141d0d9562e669192ef2faf08cf9f72db5a6c299f8b05b2b", "slip": "c506463e8a444535141d0d9562e669192ef2faf08cf9f72db5a6c299f8b05b2b", "seal": "f1f6d7297e4d0e277c2ae0877b10af9a28978e5dc1a0689a8b76453994e29b09"},
+    {"bound": "at_most", "limit": 0, "value": 0, "max": 100, "seed": "49c0b5c788f6190cde26bbc368c1871358410e81f971d3b55ca8e9167383cee4", "slip": "49c0b5c788f6190cde26bbc368c1871358410e81f971d3b55ca8e9167383cee4", "seal": "49c0b5c788f6190cde26bbc368c1871358410e81f971d3b55ca8e9167383cee4"},
+    {"bound": "at_most", "limit": 365, "value": 21, "max": 365, "seed": "821e0a524b9362f8d8c21613eb1339d6f9ebdbcf525d7ce3f2f305214ce22001", "slip": "d1b956150ef28b527cf6824aef96fa7b725e33c307a3f6ddafadbe00aa368e49", "seal": "6e2b4262bcd41dd9713161060b2ef7730c47ce6690eec4b3a91456a87f6030d0"},
+    {"bound": "at_least", "limit": 1300, "value": 1420, "max": 10000, "seed": "433956fb61e3cd50005eef584cb56374586331662bdbb8267dfb80655bd3a251", "slip": "d9bf67fdbba2544cc9fb61f108445ef47a69125145a3a7a6e216670c68ce57ed", "seal": "3cde962d72f853840642913ee1fdbeaa140861aaf9bb2cbcf2d43aa5232d73f9"},
+    {"bound": "at_least", "limit": 1300, "value": 1300, "max": 10000, "seed": "1b6b5c1f66fdf82e837e69a7d52e10a7e4f50aadb74bfe306755d9d099cfa7ff", "slip": "1b6b5c1f66fdf82e837e69a7d52e10a7e4f50aadb74bfe306755d9d099cfa7ff", "seal": "b45e57d4766e8ef58ed1551c34a8be2ace5aa3b5de2e4d01d1606335873e74a2"},
+    {"bound": "at_least", "limit": 100, "value": 100, "max": 100, "seed": "ec8d568a2dd81f91dce3a3e520fda788e96faf8626e91108d3edc88ee234e5c3", "slip": "ec8d568a2dd81f91dce3a3e520fda788e96faf8626e91108d3edc88ee234e5c3", "seal": "ec8d568a2dd81f91dce3a3e520fda788e96faf8626e91108d3edc88ee234e5c3"},
+    {"bound": "at_least", "limit": 20, "value": 30, "max": 100, "seed": "3926263d2e6b710823d0882614f45c4e2312cd2951432f4711493c6cc5c01f85", "slip": "6f36e31f20b746f020d0bed5052f0c031a4314258441ea838c15ec0c3268bb8d", "seal": "2c0d20e68a024bc543cbc8c2161c3745ca709292ac5fc702e442f31016f05ea0"}
+  ]
+}

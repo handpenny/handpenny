@@ -1,0 +1,24 @@
+[package]
+name = "handpenny"
+description = "Strikes bargains between AI agents inside limits their owners sealed."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+handpenny-seal = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+proptest = { version = "1.8", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

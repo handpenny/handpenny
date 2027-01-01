@@ -1,0 +1,20 @@
+[package]
+name = "handpenny-seal"
+description = "Sealed limits for Soroban: prove a number is inside a secret limit with nothing but SHA-256."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+
+[lints]
+workspace = true

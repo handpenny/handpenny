@@ -1,0 +1,9 @@
+/target
+**/*.rs.bk
+.env
+.env.*
+.stellar/
+node_modules/
+test_snapshots/
+proptest-regressions/
+/dist
