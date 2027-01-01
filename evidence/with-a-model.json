@@ -1,0 +1,136 @@
+{
+  "handpenny": 1,
+  "network": "testnet",
+  "contract": "CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X",
+  "at": "2027-01-01T09:03:54.133Z",
+  "speaker": "qwen2.5:7b",
+  "orders": [
+    {
+      "goods": "40 chairs",
+      "buyer": {
+        "mandate": 728,
+        "secret": {
+          "side": "buy",
+          "limits": {
+            "price": 1500,
+            "deposit": 40,
+            "days": 30
+          },
+          "seeds": {
+            "price": "17788202b3380b231ac83d52eacc0845da0edfd2255b93e3225df0869bf3eb41",
+            "deposit": "d93470f5f3fbfb1ea3677ac6f536d22a642e0e3c621939a34c37c2176d0f17b1",
+            "days": "d4e7587245147a872064ce4741c551522aacd95d393383d4af375ed687d8d886"
+          }
+        }
+      },
+      "seller": {
+        "mandate": 727,
+        "secret": {
+          "side": "sell",
+          "limits": {
+            "price": 1200,
+            "deposit": 20,
+            "days": 7
+          },
+          "seeds": {
+            "price": "3a77545423c84dba298fedd1663600758478e2dfa602bc4636aa60154df92e7b",
+            "deposit": "29d6d1843a7a7832f7b98f42bc90982056bfc355aac81551bb65cf6a32fc8322",
+            "days": "d56c0484ed454c5bfb687ae40f5d40af74fbc66d88f895e90bf1957146207aff"
+          }
+        }
+      },
+      "bargain": 290,
+      "ending": "paid",
+      "claims": [
+        {
+          "call": "open",
+          "hash": "e05d08cff53d77a9fb9d7ee0ff3e535ade3f425c3ec704ccfb71360109037ab6"
+        },
+        {
+          "call": "open",
+          "hash": "2b3b5ecfbd8ee77b4fb04b198d77d443149e8031548c75a4564a2f4069cbbe88"
+        },
+        {
+          "call": "strike",
+          "hash": "70f3d7c73be180a478db100653253a50450a84f8669c52841bd168a442073067",
+          "refused": "BuyerPrice"
+        },
+        {
+          "call": "strike",
+          "hash": "75f7ee75f3454e0bbd202f6d13de58b3371d05cfd7fe99ddd5b6336984451984"
+        },
+        {
+          "call": "deliver",
+          "hash": "e05c1e351ade7f7ee1ab4179d14588519ea25d70f615aeb6f0359560518b31fb"
+        },
+        {
+          "call": "accept",
+          "hash": "fcf5881c882f1bc1bf056e70bf98ce52613dabdfd26155785439df914d975b0a"
+        }
+      ]
+    },
+    {
+      "goods": "200 tote bags",
+      "buyer": {
+        "mandate": 731,
+        "secret": {
+          "side": "buy",
+          "limits": {
+            "price": 900,
+            "deposit": 50,
+            "days": 21
+          },
+          "seeds": {
+            "price": "69b9a991cc5774ee009c48e66d053a4a1eef9a42c2ea5c2ebb618e3309873545",
+            "deposit": "f82ac125fad70a6dc6cad2a59aff68e6d68b9eb0493a1cdd6dc8202436514c26",
+            "days": "4dae16a76189d9fdfd3050cb0c6a51a14adfa7026d4f680b97f838ce0c381645"
+          }
+        }
+      },
+      "seller": {
+        "mandate": 729,
+        "secret": {
+          "side": "sell",
+          "limits": {
+            "price": 700,
+            "deposit": 30,
+            "days": 10
+          },
+          "seeds": {
+            "price": "cc5f15bf43d81e439867a741c57e5f7cee82dbb757eb4a8f83fafe3688f0144f",
+            "deposit": "d1c1cb8bb8d6fa5b8154f32661831def9373c19a9d5852f49246ce258c465c44",
+            "days": "e1616746196b2b8f1de69e97c757e1993486d6aecd3de7536dc2c114f5f8977f"
+          }
+        }
+      },
+      "bargain": 278,
+      "ending": "split",
+      "claims": [
+        {
+          "call": "open",
+          "hash": "6b346055df97bb8bfbf47435445ca2be52f6e68dca1fb3c1cb1a70504eaf3ac2"
+        },
+        {
+          "call": "open",
+          "hash": "c4239c6ababf2a159da5aa6b6de746bb2213602c76e9011aeabb201045d95465"
+        },
+        {
+          "call": "strike",
+          "hash": "083f39416639b9c8154eb32f0ff7677bfdd30cdcf132172703436ff4a6fc39e0"
+        },
+        {
+          "call": "deliver",
+          "hash": "3377cfc90a5f83ee597b6f555416aa97a73c4b26c1933cba00cef451a9bc4143"
+        },
+        {
+          "call": "object",
+          "hash": "0c3f262fd74d585a7496874610b9bb9834384cd72779d8eb081eff20367cb08c"
+        },
+        {
+          "call": "settle",
+          "hash": "f91223d231276cf4035b2415f84375eaf5d45e29a384c6e629b1c6ed9101cce8"
+        }
+      ]
+    }
+  ]
+}
