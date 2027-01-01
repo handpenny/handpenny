@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "export SITE_URL=https://${VERCEL_PROJECT_PRODUCTION_URL:-handpenny.github.io/handpenny-app} && npm run build && npm run docs:build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "redirects": [{ "source": "/docs", "destination": "/docs/", "permanent": false }]
+}
