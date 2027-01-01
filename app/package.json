@@ -1,0 +1,43 @@
+{
+  "name": "handpenny-app",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "biome check .",
+    "fix": "biome check --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^6.0.2",
+    "@fontsource/zilla-slab": "^6.0.0",
+    "@handpenny/agent": "https://github.com/handpenny/handpenny-agent/releases/download/v0.1.1/handpenny-agent-0.1.1.tgz",
+    "@handpenny/sdk": "https://github.com/handpenny/handpenny-agent/releases/download/v0.1.1/handpenny-sdk-0.1.1.tgz",
+    "@stellar/varial-sdk": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

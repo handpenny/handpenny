@@ -1,0 +1,29 @@
+# Copies main to the branch `gitbook` when the docs change. GitBook wants to push to
+# the branch it syncs with, and main is protected. What somebody changes in GitBook
+# stays on that branch, and the next copy replaces it.
+name: gitbook
+
+on:
+  push:
+    branches: [main]
+    paths: [docs/**, gitbook-docs.yaml, .github/workflows/gitbook.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gitbook
+
+jobs:
+  copy:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REFS: repos/${{ github.repository }}/git/refs
+        run: |
+          gh api -X PATCH "$REFS/heads/gitbook" -f sha="$GITHUB_SHA" -F force=true ||
+            gh api "$REFS" -f ref=refs/heads/gitbook -f sha="$GITHUB_SHA"

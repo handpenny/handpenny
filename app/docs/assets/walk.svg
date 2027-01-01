@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-label="A buyer's sealed limit as a chain of hashes from the seed to the seal">
+  <style>
+    text { font: 500 15px "Public Sans", system-ui, "Segoe UI", sans-serif; fill: #161a33; }
+    .s { fill: #565c7d; font-size: 14px; }
+    .b { font-weight: 700; }
+    .m { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .box { fill: #eef1fb; stroke: #1d2757; stroke-width: 1.5; }
+    .line { fill: none; stroke: #1d2757; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#1d2757"/></marker>
+  </defs>
+  <rect x=".75" y=".75" width="758.5" height="248.5" rx="12" fill="#fff" stroke="#d9ddec" stroke-width="1.5"/>
+  <path class="line" d="M62 130H595"/>
+  <path d="M595 130H677" stroke="#aeb5d0" stroke-width="1.5"/>
+  <circle cx="103" cy="130" r="8" fill="#161a33"/>
+  <circle cx="144" cy="130" r="8" fill="#161a33"/>
+  <circle cx="185" cy="130" r="8" fill="#161a33"/>
+  <circle cx="226" cy="130" r="8" fill="#161a33"/>
+  <circle cx="267" cy="130" r="8" fill="#161a33"/>
+  <circle cx="308" cy="130" r="8" fill="#161a33"/>
+  <circle cx="349" cy="130" r="8" fill="#161a33"/>
+  <circle cx="390" cy="130" r="8" fill="#161a33"/>
+  <circle cx="431" cy="130" r="8" fill="#161a33"/>
+  <circle cx="472" cy="130" r="8" fill="#161a33"/>
+  <circle cx="513" cy="130" r="8" fill="#161a33"/>
+  <circle cx="554" cy="130" r="8" fill="#161a33"/>
+  <circle cx="636" cy="130" r="8" fill="#fff" stroke="#565c7d" stroke-width="2"/>
+  <circle cx="677" cy="130" r="8" fill="#fff" stroke="#565c7d" stroke-width="2"/>
+  <circle cx="718" cy="130" r="9" fill="none" stroke="#b3263e" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="595" cy="130" r="12" fill="#2f6fde"/>
+  <circle cx="62" cy="130" r="15" fill="#b3263e"/>
+  <path class="line" d="M595 104C535 62 122 62 62 104" marker-end="url(#to)"/>
+  <text class="m" x="328.5" y="52">The contract hashes the slip 1,300 times and lands on the seal</text>
+  <path d="M628 104v-8H685v8" fill="none" stroke="#565c7d" stroke-width="1.5"/>
+  <text class="s m" x="656.5" y="84">never shown</text>
+  <text class="b m" x="62" y="172">seal</text>
+  <text class="s m" x="62" y="191">on the chain</text>
+  <text class="b e" x="611" y="172">slip for 130 XLM</text>
+  <text class="s e" x="611" y="191">inside the offer</text>
+  <text class="b m" x="683" y="172">seed, 150</text>
+  <text class="s m" x="683" y="191">only the owner</text>
+  <path class="line" d="M390 222H226" marker-end="url(#to)"/>
+  <text class="s" x="400" y="227">Hashing only goes this way. Nobody can walk back.</text>
+</svg>

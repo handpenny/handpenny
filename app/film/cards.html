@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cards for the film</title>
+<!-- Rendered to pictures by film/film.ts. #strip is the line under the page, #first and #last fill the frame. -->
+<style>
+  @font-face { font-family: Zilla; font-weight: 600; src: url(../node_modules/@fontsource/zilla-slab/files/zilla-slab-latin-600-normal.woff2); }
+  @font-face { font-family: Public; font-weight: 100 900; src: url(../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #161e47; color: #fff; font-family: Public, sans-serif; }
+  #strip { width: 1920px; height: 120px; padding: 0 64px; display: flex; align-items: center; gap: 48px; font-size: 35px; font-weight: 550; line-height: 1.25; }
+  #strip span { flex: 1; text-wrap: balance; }
+  #strip b { font-size: 24px; font-weight: 600; color: #ffc35c; border: 2px solid #ffc35c; border-radius: 10px; padding: 8px 16px; white-space: nowrap; }
+  #strip b:empty { display: none; }
+  .card { position: relative; width: 1920px; height: 1080px; background: #1d2757; overflow: hidden; display: grid; align-content: center; padding: 0 150px; }
+  .cloth { position: absolute; inset: 0; background: url(../public/cloth.svg); opacity: .34; -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 85%); }
+  .card > * { position: relative; }
+  .card > .cloth { position: absolute; }
+  .name { display: flex; align-items: center; gap: 34px; font: 600 128px/1 Zilla, serif; letter-spacing: -.01em; }
+  .name img { width: 138px; }
+  .card p { margin-top: 48px; width: 1240px; font-size: 52px; line-height: 1.3; color: #dfe6ff; font-weight: 450; }
+  .card p.small { font-size: 32px; color: #b9c4f0; margin-top: 56px; }
+  dl { margin-top: 56px; display: grid; grid-template-columns: auto 1fr; gap: 22px 48px; font-size: 38px; }
+  dt { color: #b9c4f0; } dd { margin: 0; font-weight: 600; }
+</style>
+<div id="strip"><span></span><b></b></div>
+<div id="first" class="card">
+  <div class="cloth"></div>
+  <div class="name"><img src="../public/mark.svg" alt="">Handpenny</div>
+  <p>AI agents haggle for you on Stellar. They are never told how far you would go, and the contract makes sure they cannot go further.</p>
+  <p class="small">Everything you are about to see is real, on Stellar’s test network.</p>
+</div>
+<div id="last" class="card">
+  <div class="cloth"></div>
+  <div class="name"><img src="../public/mark.svg" alt="">Handpenny</div>
+  <dl>
+    <dt>Try it</dt><dd>handpenny.github.io/handpenny-app</dd>
+    <dt>Read how</dt><dd>handpenny.github.io/handpenny-app/docs</dd>
+    <dt>Contract</dt><dd>github.com/handpenny/handpenny-contracts</dd>
+    <dt>Agent and SDK</dt><dd>github.com/handpenny/handpenny-agent</dd>
+  </dl>
+  <p class="small">Not audited yet. Play money only.</p>
+</div>
+</html>

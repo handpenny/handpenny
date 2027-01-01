@@ -1,0 +1,6 @@
+# How GitBook reads this folder. ../gitbook-docs.yaml sends it here.
+root: ./
+
+structure:
+  readme: index.md
+  summary: SUMMARY.md

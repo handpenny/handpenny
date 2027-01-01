@@ -1,0 +1,84 @@
+/* The colours and letters of the app, in the docs' own variables. */
+:root {
+  --vp-font-family-base: "Public Sans Variable", system-ui, sans-serif;
+  --vp-font-family-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+  --vp-c-bg: #f7f8fc;
+  --vp-c-bg-alt: #eef0f9;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #eceffa;
+  --vp-c-text-1: #161a33;
+  --vp-c-text-2: #565c7d;
+  --vp-c-text-3: #676d8f;
+  --vp-c-divider: #d9ddec;
+  --vp-c-gutter: #d9ddec;
+  --vp-c-border: #c3c9e0;
+  --vp-c-brand-1: #2356bd;
+  --vp-c-brand-2: #1d2757;
+  --vp-c-brand-3: #1d2757;
+  --vp-c-brand-soft: #2356bd1f;
+  --vp-code-color: #1d2757;
+}
+
+.dark {
+  --vp-c-bg: #0e1230;
+  --vp-c-bg-alt: #0a0d26;
+  --vp-c-bg-elv: #161c40;
+  --vp-c-bg-soft: #181f46;
+  --vp-c-text-1: #eceffc;
+  --vp-c-text-2: #b3bbdd;
+  --vp-c-text-3: #98a1ca;
+  --vp-c-divider: #2d376c;
+  --vp-c-gutter: #050717;
+  --vp-c-border: #3c478a;
+  --vp-c-brand-1: #9dc2ff;
+  --vp-c-brand-2: #c4daff;
+  --vp-c-brand-3: #2f4bb0;
+  --vp-c-brand-soft: #9dc2ff26;
+  --vp-code-color: #c4daff;
+}
+
+.vp-doc :is(h1, h2, h3),
+.VPNavBarTitle .title {
+  font-family: "Zilla Slab", Rockwell, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.vp-doc h1 {
+  font-size: 2.5rem;
+  line-height: 1.12;
+}
+.vp-doc h2 {
+  font-size: 1.75rem;
+}
+.vp-doc h3 {
+  font-size: 1.375rem;
+}
+.VPNavBarTitle .title {
+  font-size: 1.4rem;
+}
+
+/* A table with long words in it should scroll, and not squeeze the others. */
+.vp-doc table {
+  font-size: 0.95rem;
+}
+.vp-doc :is(th, td) {
+  vertical-align: top;
+}
+.vp-doc td:first-child > code:only-child {
+  white-space: nowrap;
+}
+
+/* The pictures have a card of their own. */
+.vp-doc img {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* A list of facts is a table without words at the top. */
+.vp-doc thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+.vp-doc thead:not(:has(th:not(:empty))) + tbody td:last-child code {
+  overflow-wrap: anywhere;
+}

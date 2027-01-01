@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Handpenny banner</title>
+<!-- Rendered to PNG by brand/render.mjs. ?repo= picks the small line of text. -->
+<style>
+  @font-face { font-family: Zilla; font-weight: 600; src: url(../node_modules/@fontsource/zilla-slab/files/zilla-slab-latin-600-normal.woff2); }
+  @font-face { font-family: Public; font-weight: 100 900; src: url(../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1280px; height: var(--height, 360px); background: #1d2757; color: #fff; font-family: Public, sans-serif; position: relative; overflow: hidden; }
+  .cloth { position: absolute; inset: 0; background: url(../public/cloth.svg); opacity: .34; -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 75%); }
+  .words { position: absolute; left: 64px; top: 50%; transform: translateY(-50%); width: 600px; }
+  .name { display: flex; align-items: center; gap: 22px; font: 600 82px/1 Zilla, serif; letter-spacing: -.01em; }
+  .name img { width: 88px; }
+  p { margin-top: 26px; font-size: 29px; line-height: 1.32; color: #dfe6ff; font-weight: 450; text-wrap: balance; }
+  small { display: block; margin-top: 20px; font-size: 19px; color: #a9b7ee; font-weight: 500; }
+  .table { position: absolute; right: 64px; top: 50%; transform: translateY(-50%); width: 480px; background: #161e47; border: 1px solid #3d4d9a; border-radius: 14px; padding: 26px 30px 24px; }
+  .row { display: grid; grid-template-columns: 1fr auto; row-gap: 10px; font-size: 18px; color: #c3cdf5; font-weight: 500; }
+  .row + .row { margin-top: 20px; }
+  .row b { color: #fff; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .rail { grid-column: 1 / -1; position: relative; height: 12px; border-radius: 6px; display: flex; gap: 4px; }
+  .rail i { height: 12px; }
+  .rail i:first-child { background: #8fc0ff; border-radius: 6px 0 0 6px; flex: var(--buy); }
+  .rail i:last-child { background: #ffc35c; border-radius: 0 6px 6px 0; flex: var(--sell); }
+  .rail::after { content: ""; position: absolute; left: var(--meet); top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; background: #fff; border-radius: 50%; border: 5px solid #161e47; }
+  .who { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 17px; font-weight: 600; }
+  .who :first-child { color: #8fc0ff; } .who :last-child { color: #ffc35c; }
+</style>
+<div class="cloth"></div>
+<div class="words">
+  <div class="name"><img src="../public/mark.svg" alt="">Handpenny</div>
+  <p>Let an AI agent haggle for you without telling it how far you would go.</p>
+  <small id="repo"></small>
+</div>
+<div class="table">
+  <div class="who"><span>Buyer’s agent</span><span>Seller’s agent</span></div>
+  <div class="row" style="--buy:34;--sell:66;--meet:34%"><span>Price</span><b>123.9 XLM</b><div class="rail"><i></i><i></i></div></div>
+  <div class="row" style="--buy:60;--sell:40;--meet:60%"><span>Up front</span><b>40%</b><div class="rail"><i></i><i></i></div></div>
+  <div class="row" style="--buy:56;--sell:44;--meet:56%"><span>Delivery</span><b>20 days</b><div class="rail"><i></i><i></i></div></div>
+</div>
+<script>
+  const at = new URLSearchParams(location.search);
+  document.getElementById("repo").textContent =
+    { contracts: "The Soroban contract that holds both sides to it", agent: "The SDK and the agent", app: "The web app and the documentation" }[at.get("repo")] ?? "";
+  if (at.get("height")) document.body.style.setProperty("--height", `${at.get("height")}px`);
+</script>

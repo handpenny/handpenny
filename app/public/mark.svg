@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Handpenny">
+  <rect width="64" height="64" rx="14" fill="#1d2757"/>
+  <path fill="#8fc0ff" d="M13.5 9h9a2.5 2.5 0 0 1 2.5 2.5v3h-8v2.6h8v3.400h-8v2.6h8v4.400h9.5l-5 9H25V41h-8v2.6h8V47h-8v2.6h8v2.900a2.5 2.5 0 0 1-2.5 2.5h-9a2.5 2.5 0 0 1-2.5-2.5v-41A2.5 2.5 0 0 1 13.5 9z"/>
+  <path fill="#ffc35c" d="M50.5 9h-9a2.5 2.5 0 0 0-2.5 2.5v3h8v2.6h-8v3.400h8v2.6h-8v4.400h-2.700l-5 9H39V41h8v2.6h-8V47h8v2.6h-8v2.900a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-41A2.5 2.5 0 0 0 50.5 9z"/>
+</svg>

@@ -1,0 +1,13 @@
+node_modules
+dist
+.vitepress/cache
+.vitepress/dist
+docs/.vitepress/cache
+docs/.vitepress/dist
+test-results
+playwright-report
+*.local
+.env
+.tarballs
+film/out
+brand/out/banner-*.png

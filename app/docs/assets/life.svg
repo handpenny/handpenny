@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 378" role="img" aria-label="The states of a bargain and the calls that move it from one to the next">
+  <style>
+    text { font: 500 15px "Public Sans", system-ui, "Segoe UI", sans-serif; fill: #161a33; }
+    .s { fill: #565c7d; font-size: 14px; }
+    .b { font-weight: 700; }
+    .m { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .box { fill: #eef1fb; stroke: #1d2757; stroke-width: 1.5; }
+    .line { fill: none; stroke: #1d2757; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#1d2757"/></marker>
+  </defs>
+  <rect x=".75" y=".75" width="758.5" height="376.5" rx="12" fill="#fff" stroke="#d9ddec" stroke-width="1.5"/>
+  <text class="s e" x="50" y="136">strike</text>
+  <path class="line" d="M20 150H86" marker-end="url(#to)"/>
+  <path class="line" d="M212 150H336" marker-end="url(#to)"/>
+  <text class="m" x="275.0" y="140">deliver</text>
+  <path class="line" d="M462 150H596" marker-end="url(#to)"/>
+  <text class="m" x="530.0" y="121">accept, or claim</text>
+  <text class="m s" x="530.0" y="139">once time is up</text>
+  <path class="line" d="M150 128C150 50 660 50 660 126" marker-end="url(#to)"/>
+  <text class="m" x="405.0" y="58">accept</text>
+  <path class="line" d="M150 172V296" marker-end="url(#to)"/>
+  <text x="162" y="232.0">reclaim</text>
+  <text class="s" x="162" y="251.0">past the due date</text>
+  <path class="line" d="M400 172V296" marker-end="url(#to)"/>
+  <text x="412" y="232.0">object</text>
+  <text class="s" x="412" y="251.0">in time</text>
+  <path class="line" d="M462 308L620 174" marker-end="url(#to)"/>
+  <text class="e" x="528" y="236">accept</text>
+  <path class="line" d="M462 326H596" marker-end="url(#to)"/>
+  <text class="m" x="530.0" y="350">settle, or arbitrate</text>
+  <rect class="box" x="88.0" y="128" width="124" height="44" rx="9"/>
+  <text class="b m" x="150" y="155">Struck</text>
+  <rect class="box" x="338.0" y="128" width="124" height="44" rx="9"/>
+  <text class="b m" x="400" y="155">Delivered</text>
+  <rect class="box" x="338.0" y="298" width="124" height="44" rx="9"/>
+  <text class="b m" x="400" y="325">Objected</text>
+  <rect class="box" style="fill:#9a5800;stroke:#9a5800" x="598.0" y="128" width="124" height="44" rx="9"/>
+  <text class="b m" style="fill:#fff" x="660" y="155">Paid</text>
+  <rect class="box" style="fill:#2356bd;stroke:#2356bd" x="88.0" y="298" width="124" height="44" rx="9"/>
+  <text class="b m" style="fill:#fff" x="150" y="325">Refunded</text>
+  <rect class="box" style="fill:#565c7d;stroke:#565c7d" x="598.0" y="298" width="124" height="44" rx="9"/>
+  <text class="b m" style="fill:#fff" x="660" y="325">Split</text>
+</svg>

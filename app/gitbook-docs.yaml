@@ -1,0 +1,14 @@
+# GitBook shows the same pages as https://handpenny.github.io/handpenny-app/docs/
+# Sync it with the branch `gitbook`, which .github/workflows/gitbook.yml keeps equal to main.
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: Handpenny docs
+  structure:
+    - type: space
+      key: docs
+      title: Handpenny docs
+      path: docs
+      default: true
+      content:
+        directory: ./docs
+        language: en
