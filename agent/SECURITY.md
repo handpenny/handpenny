@@ -41,5 +41,5 @@ With `handpenny mcp` your own assistant picks the numbers, and the SDK refuses t
 ## Checking a release
 
 ```sh
-gh attestation verify handpenny-agent-0.3.0.tgz --repo handpenny/handpenny-agent
+gh attestation verify handpenny-agent-0.3.1.tgz --repo handpenny/handpenny-agent
 ```

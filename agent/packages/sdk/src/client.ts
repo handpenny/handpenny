@@ -4,6 +4,7 @@ import { bytesToHex } from "@noble/hashes/utils.js";
 import {
   Account,
   Address,
+  type FeeBumpTransaction,
   inspectAuthEntry,
   Keypair,
   nativeToScVal,
@@ -97,8 +98,10 @@ const SPARE_IDS = 8;
 const SPARE_IDS_BYTES = SPARE_IDS * 1024;
 const SPARE_IDS_CPU = 2_000_000;
 const SPARE_IDS_FEE = 40_000n;
-/** Times to start again after losing a race. */
+/** Times to start again after losing a race, or after a transaction got lost. */
 const RETRIES = 2;
+/** Times to look for a transaction, once a second, before sending it again. */
+const LOOKS = 10;
 /** Milliseconds to wait before asking a busy server again. Doubles each time, up to the longest. */
 const FIRST_WAIT = 400;
 const LONGEST_WAIT = 12_800;
@@ -226,7 +229,8 @@ export class Handpenny {
   async fund(account: string): Promise<void> {
     await patiently(async () => {
       try {
-        this.#wrote((await this.rpc.fundAddress(account)).ledger);
+        const { ledger } = await this.rpc.fundAddress(account, this.network.friendbotUrl);
+        this.#wrote(ledger);
       } catch (error) {
         // Friendbot is often a ledger ahead of the RPC server, and it says no to
         // an account it has funded before. All that counts is that it is there.
@@ -556,8 +560,8 @@ export class Handpenny {
         for (let tries = 0; ; tries++) {
           const sent = await write();
           if (!(sent instanceof Error)) return sent;
-          // It failed on-chain, so nothing happened and trying again is safe. If
-          // the cause is still there, simulation will name it this time.
+          // Nothing happened and nothing will, so trying again is safe. If the
+          // cause is still there, simulation will name it this time.
           if (sent instanceof Refused || tries === RETRIES) throw sent;
         }
       });
@@ -565,14 +569,19 @@ export class Handpenny {
     return turn;
   }
 
-  /** Returns an error if the transaction failed on-chain, and throws if it never got there. */
+  /** Returns an error if the transaction failed or ran out, and throws if it was never taken. */
   async #sendOnce(signer: Signer, call: Call): Promise<Sent | Error> {
     const source = await this.#account(signer.address);
     const draft = this.#build(source, call);
     const sim = await this.#simulate(call.like ? this.#build(source, call.like) : draft);
     if (call.creates) this.#allowForOthers(call.creates, sim);
     if (call.like) swapNonces(sim.transactionData, call.like, call);
-    return this.#submit(signer, rpc.assembleTransaction(draft, sim).build());
+    const sent = await this.#submit(signer, rpc.assembleTransaction(draft, sim).build());
+    // Some servers do not say why a transaction failed. This one was meant to, and
+    // it changed nothing, so the contract gives the same answer when asked again.
+    if (!call.like || !(sent instanceof TxFailed)) return sent;
+    const again = await this.#simulate(draft).catch((error: unknown) => error);
+    return again instanceof Refused ? new Refused(again.code, sent.hash) : sent;
   }
 
   /** Sign a finished transaction, send it and wait for the ledger that has it. */
@@ -591,7 +600,10 @@ export class Handpenny {
       throw new TxFailed("The network did not take the transaction.", detail, sent.hash);
     }
 
-    const done = await this.#settled(sent.hash, Number(ready.timeBounds?.maxTime));
+    const done = await this.#settled(tx, sent.hash, Number(ready.timeBounds?.maxTime));
+    if (!done) {
+      return new TxFailed("The transaction ran out before it was included.", "", sent.hash);
+    }
     this.#wrote(done.ledger);
     if (done.status === rpc.Api.GetTransactionStatus.FAILED) {
       const detail = done.resultXdr.toXdr("base64");
@@ -605,15 +617,15 @@ export class Handpenny {
     };
   }
 
-  /** Wait until a transaction is in a ledger, or until it is too late for it to be. */
-  async #settled(hash: string, deadline: number) {
-    for (;;) {
+  /** Wait until a transaction is in a ledger. Returns nothing if it is too late for it to be. */
+  async #settled(tx: Transaction | FeeBumpTransaction, hash: string, deadline: number) {
+    for (let looks = 1; ; looks++) {
       const found = await patiently(() => this.rpc.getTransaction(hash));
       if (found.status !== rpc.Api.GetTransactionStatus.NOT_FOUND) return found;
-      if (Number(found.latestLedgerCloseTime) > deadline) {
-        throw new TxFailed("The transaction expired before it was included.", found.status, hash);
-      }
+      if (Number(found.latestLedgerCloseTime) > deadline) return undefined;
       await sleep(1000);
+      // A busy network drops some. Sending one again is safe: it can only count once.
+      if (looks % LOOKS === 0) await this.rpc.sendTransaction(tx).catch(() => undefined);
     }
   }
 

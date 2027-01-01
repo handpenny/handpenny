@@ -12,7 +12,7 @@ buyer agent's key has been turned away. It takes about a minute, and needs Node
 22.18 or later and no keys.
 
 ```sh
-npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.0/handpenny-agent-0.3.0.tgz handpenny demo
+npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.1/handpenny-agent-0.3.1.tgz handpenny demo
 ```
 
 ```text
@@ -51,6 +51,10 @@ ledger and takes a few seconds.
 | `handpenny haggle <url> --seat <file>` | Send an agent to haggle with the one at a URL |
 | `handpenny mcp --seat <file>` | Give your own assistant the seat, over MCP |
 | `handpenny raise <url> <code>` | Send an agent more authority from its owner |
+
+All but `raise` ask the public RPC server of the Stellar Development Foundation.
+Add `--rpc <url>` to ask another one for testnet: because that one is down, or
+because you would rather check with somebody else.
 
 A seat file is what an owner gives an agent: its key, today's authority and how
 to bargain. It never holds the owner's limits. The
@@ -100,7 +104,7 @@ choose the numbers, and it can still only sign what today's authority covers.
       "command": "npx",
       "args": [
         "--yes",
-        "--package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.0/handpenny-agent-0.3.0.tgz",
+        "--package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.1/handpenny-agent-0.3.1.tgz",
         "handpenny", "mcp", "--seat", "/full/path/to/buyer.json"
       ]
     }

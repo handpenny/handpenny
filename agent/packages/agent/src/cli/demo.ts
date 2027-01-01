@@ -8,7 +8,7 @@ import { writeFile } from "node:fs/promises";
 import {
   explorerLink,
   formatAmount,
-  Handpenny,
+  type Handpenny,
   hashText,
   type Numbers,
   type Receipt,
@@ -33,8 +33,7 @@ const TOO_MUCH = 1750;
 const IN_REPO = process.env.npm_lifecycle_event === "demo";
 const DEMO = IN_REPO ? "npm run demo --" : "handpenny demo";
 
-export async function demo(speaker: Speaker, file: string): Promise<void> {
-  const handpenny = new Handpenny(TESTNET);
+export async function demo(handpenny: Handpenny, speaker: Speaker, file: string): Promise<void> {
   const began = Date.now();
   line(
     strong("Two agents haggle over 40 chairs. Each owner has a limit that nobody else can see."),

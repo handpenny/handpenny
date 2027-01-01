@@ -1,16 +1,16 @@
 /** `handpenny seats`: two owners on testnet and a seat file for each one's agent, to try things with. */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { Handpenny, TESTNET } from "@handpenny/sdk";
+import type { Handpenny } from "@handpenny/sdk";
 import { CHAIRS, type Owner, type Party, setTable } from "../demo.ts";
 import { inStages } from "../owner.ts";
 import { seatFile } from "../seat.ts";
 import { template } from "../speaker.ts";
 import { dim, line, strong } from "./print.ts";
 
-export async function seats(dir: string): Promise<void> {
+export async function seats(handpenny: Handpenny, dir: string): Promise<void> {
   line("Making two owners and two agents on testnet ...");
-  const table = await setTable(new Handpenny(TESTNET), CHAIRS, {
+  const table = await setTable(handpenny, CHAIRS, {
     buyerSpeaker: template,
     sellerSpeaker: template,
   });

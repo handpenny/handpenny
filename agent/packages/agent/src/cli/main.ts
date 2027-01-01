@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
+import type { Handpenny } from "@handpenny/sdk";
 import { chat } from "../openai.ts";
 import { type Speaker, template } from "../speaker.ts";
 import { sendAuthority } from "../wire.ts";
@@ -24,13 +25,20 @@ Who does the talking, for demo, serve and haggle:
                                    --speaker qwen2.5:7b --url http://localhost:11434/v1
 
 A demo writes its transactions to handpenny-receipt.json, or to --receipt <file>.
-A seat file without an agentKey takes the key from HANDPENNY_AGENT_KEY.`;
+A seat file without an agentKey takes the key from HANDPENNY_AGENT_KEY.
+All but raise ask the RPC server of the Stellar Development Foundation, or another
+one for testnet with --rpc <url>.`;
 
 async function pickSpeaker(name: string, url: string | undefined): Promise<Speaker> {
   if (name === "template") return template;
   if (name === "claude") return (await import("../claude.ts")).claude();
   if (!url) throw new Error(`--speaker ${name} also needs --url`);
   return chat({ baseUrl: url, model: name, apiKey: process.env.HANDPENNY_MODEL_KEY });
+}
+
+async function connect(rpcUrl: string | undefined): Promise<Handpenny> {
+  const { Handpenny, TESTNET } = await import("@handpenny/sdk");
+  return new Handpenny(rpcUrl ? { ...TESTNET, rpcUrl } : TESTNET);
 }
 
 /** Something the command cannot do without. */
@@ -47,6 +55,7 @@ async function main(): Promise<void> {
       port: { type: "string", default: "8787" },
       speaker: { type: "string", default: "template" },
       url: { type: "string" },
+      rpc: { type: "string" },
       receipt: { type: "string", default: "handpenny-receipt.json" },
       help: { type: "boolean", short: "h", default: false },
     },
@@ -55,19 +64,24 @@ async function main(): Promise<void> {
   if (values.help || command === undefined) return line(HELP);
   const seat = () => need(values.seat, "--seat <file>");
   const speaker = () => pickSpeaker(values.speaker, values.url);
+  const chain = () => connect(values.rpc);
   switch (command) {
     case "demo":
-      return (await import("./demo.ts")).demo(await speaker(), values.receipt);
+      return (await import("./demo.ts")).demo(await chain(), await speaker(), values.receipt);
     case "verify":
-      return (await import("./verify.ts")).verify(first ?? values.receipt);
+      return (await import("./verify.ts")).verify(await chain(), first ?? values.receipt);
     case "seats":
-      return (await import("./seats.ts")).seats(first ?? ".handpenny");
-    case "serve":
-      return (await import("./haggle.ts")).serve(seat(), Number(values.port), await speaker());
-    case "haggle":
-      return (await import("./haggle.ts")).haggle(seat(), need(first, "a URL"), await speaker());
+      return (await import("./seats.ts")).seats(await chain(), first ?? ".handpenny");
+    case "serve": {
+      const { serve } = await import("./haggle.ts");
+      return serve(await chain(), seat(), Number(values.port), await speaker());
+    }
+    case "haggle": {
+      const { haggle } = await import("./haggle.ts");
+      return haggle(await chain(), seat(), need(first, "a URL"), await speaker());
+    }
     case "mcp":
-      return (await import("./haggle.ts")).mcp(seat());
+      return (await import("./haggle.ts")).mcp(await chain(), seat());
     case "raise":
       await sendAuthority(need(first, "a URL"), need(second, "an authority code"));
       return line("It can go further now.");

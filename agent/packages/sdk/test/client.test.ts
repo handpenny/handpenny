@@ -71,6 +71,47 @@ describe("Friendbot", () => {
   });
 });
 
+describe("a transaction that the network loses", () => {
+  const { NOT_FOUND, SUCCESS } = rpc.Api.GetTransactionStatus;
+  const pay = Operation.payment({ destination: ADA, asset: Asset.native(), amount: "1" });
+  const done = { status: SUCCESS, ledger: 11, resultXdr: { feeCharged: 100n } };
+  /** Send one payment, while `look` says what becomes of it. */
+  function sendWhile(look: (looks: number) => object) {
+    const handpenny = new Handpenny(TESTNET);
+    vi.spyOn(handpenny.rpc, "getLedgerEntries").mockResolvedValue(account(10));
+    const send = vi.spyOn(handpenny.rpc, "sendTransaction");
+    send.mockResolvedValue({ status: "PENDING", hash: "ab" } as never);
+    let looks = 0;
+    vi.spyOn(handpenny.rpc, "getTransaction").mockImplementation(
+      async () => look(++looks) as never,
+    );
+    const sent = hurry(handpenny.transact(keypairSigner(Keypair.random()), [pay]));
+    return { sent, envelopes: () => send.mock.calls.map(([tx]) => tx.toXDR()) };
+  }
+
+  it("is sent again, and the same one", async () => {
+    const waiting = { status: NOT_FOUND, latestLedgerCloseTime: 0 };
+    const { sent, envelopes } = sendWhile((looks) => (looks > 12 ? done : waiting));
+    await expect(sent).resolves.toMatchObject({ ledger: 11 });
+    expect(envelopes()).toHaveLength(2);
+    expect(new Set(envelopes()).size).toBe(1);
+  });
+
+  it("is made anew once it has run out", async () => {
+    const late = { status: NOT_FOUND, latestLedgerCloseTime: 4_000_000_000 };
+    const { sent, envelopes } = sendWhile((looks) => (looks > 1 ? done : late));
+    await expect(sent).resolves.toMatchObject({ ledger: 11 });
+    expect(envelopes()).toHaveLength(2);
+  });
+
+  it("is given up on after a few", async () => {
+    const late = { status: NOT_FOUND, latestLedgerCloseTime: 4_000_000_000 };
+    const { sent, envelopes } = sendWhile(() => late);
+    await expect(sent).rejects.toThrow("ran out before it was included");
+    expect(envelopes()).toHaveLength(3);
+  });
+});
+
 describe("a server that is a ledger behind", () => {
   /** A client that has just had a transaction in ledger 11, and asks servers that are at 10 first. */
   async function justWrote() {

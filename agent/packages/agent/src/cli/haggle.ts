@@ -5,9 +5,8 @@ import {
   decodeAuthority,
   decodeOffer,
   explorerLink,
-  Handpenny,
+  type Handpenny,
   type Numbers,
-  TESTNET,
 } from "@handpenny/sdk";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { mcpServer } from "../mcp.ts";
@@ -19,9 +18,9 @@ import { inWords, type Speaker } from "../speaker.ts";
 import { greet, haggleAt } from "../wire.ts";
 import { dim, line, strong } from "./print.ts";
 
-async function sit(path: string): Promise<OpenSeat> {
+async function sit(handpenny: Handpenny, path: string): Promise<OpenSeat> {
   const file: unknown = JSON.parse(await readFile(path, "utf8"));
-  return takeSeat(file, new Handpenny(TESTNET), process.env.HANDPENNY_AGENT_KEY);
+  return takeSeat(file, handpenny, process.env.HANDPENNY_AGENT_KEY);
 }
 
 const words = ({ mine, token }: OpenSeat, numbers: Numbers) => {
@@ -37,11 +36,16 @@ function show(seat: OpenSeat, who: string, turn: Turn, inside?: Inside): void {
   if (!turn.struck) return;
   line();
   line(strong(`Bargain ${turn.struck.bargain} struck.`));
-  line(`  ${explorerLink(TESTNET, "tx", turn.struck.hash)}`);
+  line(`  ${explorerLink(seat.chain.network, "tx", turn.struck.hash)}`);
 }
 
-export async function serve(path: string, port: number, speaker: Speaker): Promise<void> {
-  const seat = await sit(path);
+export async function serve(
+  handpenny: Handpenny,
+  path: string,
+  port: number,
+  speaker: Speaker,
+): Promise<void> {
+  const seat = await sit(handpenny, path);
   const server = haggleServer({
     seat,
     speaker,
@@ -88,8 +92,13 @@ const askAtKeyboard =
     }
   };
 
-export async function haggle(path: string, url: string, speaker: Speaker): Promise<void> {
-  const [seat, hello] = await Promise.all([sit(path), greet(url)]);
+export async function haggle(
+  handpenny: Handpenny,
+  path: string,
+  url: string,
+  speaker: Speaker,
+): Promise<void> {
+  const [seat, hello] = await Promise.all([sit(handpenny, path), greet(url)]);
   if (hello.contract !== seat.chain.network.contract) {
     throw new Error(`${url} uses another contract or network`);
   }
@@ -109,6 +118,6 @@ export async function haggle(path: string, url: string, speaker: Speaker): Promi
 }
 
 /** Nothing may be printed here: standard output carries the protocol. */
-export async function mcp(path: string): Promise<void> {
-  await mcpServer(await sit(path)).connect(new StdioServerTransport());
+export async function mcp(handpenny: Handpenny, path: string): Promise<void> {
+  await mcpServer(await sit(handpenny, path)).connect(new StdioServerTransport());
 }

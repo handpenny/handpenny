@@ -9,7 +9,7 @@ in the browser and in Node 22.18 or later.
 It is not on npm yet. Install it from a release:
 
 ```sh
-npm install https://github.com/handpenny/handpenny-agent/releases/download/v0.3.0/handpenny-sdk-0.3.0.tgz
+npm install https://github.com/handpenny/handpenny-agent/releases/download/v0.3.1/handpenny-sdk-0.3.1.tgz
 ```
 
 ## A whole bargain
