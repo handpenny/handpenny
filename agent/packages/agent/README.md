@@ -69,14 +69,17 @@ keep the key somewhere else, take `agentKey` out of the file and set
 By default the agent speaks in plain template sentences and needs no model. To
 use one, add `--speaker` to `demo`, `serve` or `haggle`.
 
-Claude:
+For Claude, sign in once with the
+[ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart),
+or set `ANTHROPIC_API_KEY`:
 
 ```sh
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+ant auth login
 handpenny demo --speaker claude
 ```
 
-This uses `claude-opus-5-6`, which needs an account with 30-day data retention.
+This uses `claude-opus-5-6`, which needs an account with 30-day data retention. So
+far it is only tested with made-up answers, and not with the real API.
 
 Any server with an OpenAI-style API, for example an open model on your own
 machine:
