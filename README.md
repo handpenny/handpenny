@@ -92,28 +92,30 @@ npm run verify -- evidence/receipt.json --rpc https://soroban-rpc.testnet.stella
 
 ### With a language model
 
-Without options the agents speak in fixed sentences, so that nobody needs a key to try this. To have a model do the talking for both of them:
+Without options the agents speak in fixed sentences, so that nobody needs a key to try this. A model can do the talking for both of them. Claude needs `ANTHROPIC_API_KEY`, or a sign-in with `ant auth login`:
 
 ```sh
-# Claude. Needs ANTHROPIC_API_KEY, or a sign-in with `ant auth login`
 npm run demo -- --speaker claude
+```
 
-# An open model on your own computer, here with Ollama
+An open model runs on your own computer, here with [Ollama](https://ollama.com):
+
+```sh
 npm run demo -- --speaker qwen2.5:7b --url http://localhost:11434/v1
 ```
 
-GitHub runs the second one for us each time the agent changes, and [keeps what was said](evidence/with-a-model.txt).
+GitHub runs the second one for us each time the agent changes. [This is what they said](evidence/with-a-model.txt) in one of those runs.
 
 ### Two agents that meet
 
-The demo runs both agents in one program. They can also be two programs, on two computers:
+The demo runs both agents in one program. They can also be two programs, on two computers. This makes two owners on testnet and a file for each one's agent, and puts the seller's agent at http://localhost:8787:
 
 ```sh
-npm run handpenny -- seats                                # two owners on testnet, and a file for each agent
-npm run handpenny -- serve --seat .handpenny/seller.json  # the seller's agent, at http://localhost:8787
+npm run handpenny -- seats
+npm run handpenny -- serve --seat .handpenny/seller.json
 ```
 
-And in a second terminal:
+This sends the buyer's agent to haggle with it. Use a second terminal:
 
 ```sh
 npm run handpenny -- haggle http://localhost:8787 --seat .handpenny/buyer.json
@@ -259,6 +261,7 @@ The zeros follow from the design. What the runs show is that the agent still get
 - **Nobody outside has used it yet.** Trying it with a few real traders is the next thing to do.
 - **The demo plays every part.** Buyer, seller, both agents and the thief are all the same program, with new accounts each time. There are no chairs: the waybill and the complaint are sentences, and only their hashes go on the chain.
 - **The demo's agents speak in fixed sentences** unless you give them a model. The site does the same, and lets you choose a model.
+- **We have not run it with Claude yet.** We had no key, so that speaker is only tested with made-up answers. With two open models it has run for real, many times. If a model fails, the agent falls back to its fixed sentences.
 - **A stolen agent can still do some harm.** A thief can strike one bargain, up to the authority the owner has given so far. They keep the deposit, and the owner gets the rest back.
 - **The contract cannot see goods.** If the buyer objects, the two owners do not agree and they named no arbiter, the money stays where it is.
 - **The packages are not on npm.** They install from a GitHub release.
