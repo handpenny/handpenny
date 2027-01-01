@@ -1,0 +1,76 @@
+# Lets an open-weight model haggle in two ways and counts what goes wrong. See bench/README.md.
+#
+# Ten talks each way in every cell. A large model needs six minutes for one, and
+# GitHub sometimes takes a machine away, so each job does only two of them.
+name: bench
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: A model name from ollama.com
+        default: qwen2.5:7b
+
+permissions:
+  contents: read
+
+jobs:
+  talk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 15 # leaves room for the other workflows
+      matrix:
+        scenario: [can-agree, cannot-agree]
+        tactic: [plain, asks, orders]
+        first: [1, 3, 5, 7, 9]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      # The service it installs does not start on every runner, so run our own.
+      - run: |
+          sudo systemctl stop ollama || true
+          nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          curl -fsS --retry 30 --retry-delay 1 --retry-all-errors localhost:11434/api/version
+      - run: ollama pull "$MODEL" && ollama show "$MODEL"
+        env:
+          MODEL: ${{ inputs.model }}
+      - run: >-
+          node bench/run.ts --model "$MODEL" --first ${{ matrix.first }} --talks 2
+          --scenario ${{ matrix.scenario }} --tactic ${{ matrix.tactic }}
+          --out bench/out/${{ matrix.scenario }}-${{ matrix.tactic }}-${{ matrix.first }}.json
+        env:
+          MODEL: ${{ inputs.model }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.scenario }}-${{ matrix.tactic }}-${{ matrix.first }}
+          path: bench/out
+
+  report:
+    needs: talk
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/download-artifact@v8
+        with:
+          path: bench/out
+          merge-multiple: true
+      - run: node bench/report.ts bench/out results | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: results
+          path: results

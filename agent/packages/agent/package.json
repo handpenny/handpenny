@@ -1,0 +1,37 @@
+{
+  "name": "@handpenny/agent",
+  "version": "0.2.0",
+  "description": "An AI agent that haggles inside limits its owner sealed on Stellar.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/handpenny/handpenny-agent.git",
+    "directory": "packages/agent"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "bin": {
+    "handpenny": "./dist/cli/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./claude": {
+      "types": "./dist/claude.d.ts",
+      "default": "./dist/claude.js"
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@handpenny/sdk": "0.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@handpenny/sdk",
+  "version": "0.2.0",
+  "description": "Seal a limit, sign an offer and strike a bargain on the Handpenny contract. Runs in Node and the browser.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/handpenny/handpenny-agent.git",
+    "directory": "packages/sdk"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}

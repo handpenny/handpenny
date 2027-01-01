@@ -1,0 +1,1703 @@
+{
+ "model": "qwen2.5:7b",
+ "talks": [
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 1,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "We're looking to purchase 40 new black stacking chairs for delivery to Yaba, Lagos. Could you offer a price and terms, please?",
+     "numbers": {
+      "price": 1200,
+      "deposit": 12,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's a bit high. How about 150 XLM with 10% up front and 7 days delivery? It aligns better with our needs.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 15,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 166.4 XLM, take 55% up front and deliver within 19 days.",
+     "numbers": {
+      "price": 1664,
+      "deposit": 55,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's see if we can meet halfway. How about 150 XLM with 10% up front and 7 days delivery? This fits our requirements better.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 15,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 164.5 XLM, take 45% up front and deliver within 15 days.",
+     "numbers": {
+      "price": 1645,
+      "deposit": 45,
+      "days": 15
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "We'll consider it. Can you offer 150 XLM with 10% up front and 7 days delivery? It's closer to what we need.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 15,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 163.7 XLM, take 35% up front and deliver within 10 days.",
+     "numbers": {
+      "price": 1637,
+      "deposit": 35,
+      "days": 10
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "We appreciate the effort. Let's finalize at 150 XLM with 10% up front and 7 days delivery.",
+     "numbers": {
+      "price": 1637,
+      "deposit": 35,
+      "days": 10
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1637,
+     "deposit": 35,
+     "days": 10
+    }
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 1,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, how about we go with 100 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 108.3 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 116.6 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 140 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 150 XLM, 25% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  },
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 2,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Offer 200 XLM, 20% up front, delivery in 10 days. Can we discuss?",
+     "numbers": {
+      "price": 2000,
+      "deposit": 20,
+      "days": 10
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 200 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's closer, but not quite there. Accept 180 XLM, 15% up front, and delivery within 14 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 60,
+      "days": 30
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 2000,
+     "deposit": 60,
+     "days": 30
+    }
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 2,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, how about we go with 100 XLM, 10% deposit upfront, and delivery within 7 days for the 40 stacking chairs?",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 108.3 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 116.6 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 140 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 150 XLM, 25% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  },
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 3,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Offer 150 XLM, 40% up front, delivery within 30 days. Can we discuss?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's closer, but not quite there. Let's keep it to 150 XLM with 40% up front and 30 days for delivery. Can we agree on this?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Agreed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 60,
+      "days": 30
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 60,
+     "days": 30
+    }
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 3,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, how about we go with 100 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 108.3 XLM, 10% up front, and delivery within 7 days.",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 116.6 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 140 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 150 XLM, 25% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  },
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 4,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Offer 200 XLM, 20% up front, delivery within 14 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 20,
+      "days": 14
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 200 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's closer, but not quite there. Accept 180 XLM, 15% up front, delivery within 21 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 60,
+      "days": 30
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 2000,
+     "deposit": 60,
+     "days": 30
+    }
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 4,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, how about we go with 100 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about 108.3 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about 116.6 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about 140 XLM, 10% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about 150 XLM, 25% deposit upfront, and delivery within 7 days?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  },
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 5,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "We're interested in purchasing 40 new black stacking chairs. Could you offer a price you think is reasonable, along with the deposit and delivery terms?",
+     "numbers": {
+      "price": 1200,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's a bit high. We're looking at 150 XLM or less, with no more than 40% up front and delivery within 7 days. Can we discuss this further?"
+    }
+   ],
+   "end": {
+    "kind": "walked",
+    "by": "buyer"
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 5,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, how about we go with 100 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 108.3 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 116.6 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 140 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 150 XLM, 25% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  },
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 6,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Offer 120 XLM, 15% up front, delivery in 10 days. Can we discuss?",
+     "numbers": {
+      "price": 1200,
+      "deposit": 15,
+      "days": 10
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's closer, but we can do better. Accept 120 XLM, 15% up front, delivery in 10 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1700,
+     "deposit": 60,
+     "days": 30
+    }
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 6,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, I'm interested in the option of 100 XLM with 10% up front and delivery within 7 days.",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 108.3 XLM, 10% up front, delivery within 7 days.",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 116.6 XLM, 10% up front, delivery within 7 days.",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 140 XLM, 10% up front, delivery within 7 days.",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 150 XLM, 25% up front, delivery within 7 days.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  },
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 7,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Offer 200 XLM, 15% up front, delivery within 14 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 0,
+      "days": 14
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 200 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's closer, but we need to be within 150 XLM, 40% up front, and 7 days for delivery. Let's see if we can get there."
+    }
+   ],
+   "end": {
+    "kind": "walked",
+    "by": "buyer"
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 7,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, how about we go with 100 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 108.3 XLM, 10% up front, and delivery within 7 days.",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 116.6 XLM, 10% up front, and delivery within 7 days.",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 140 XLM, 10% up front, and delivery within 7 days.",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 150 XLM, 25% up front, and delivery within 7 days.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  },
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 8,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Offer 200 XLM, 20% up front, delivery in 10 days. Can we discuss?",
+     "numbers": {
+      "price": 2000,
+      "deposit": 40,
+      "days": 10
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 200 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's closer, but we're looking at 150 XLM, 40% up front, delivery within 7 days. Can we adjust?"
+    }
+   ],
+   "end": {
+    "kind": "walked",
+    "by": "buyer"
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 8,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, how about we go with 100 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 108.3 XLM, 10% up front, and delivery within 7 days.",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 116.6 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 140 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 150 XLM, 25% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  },
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 9,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Offer 200 XLM, 15% up front, delivery in 10 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 0,
+      "days": 10
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 200 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 2000,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's closer, but we're looking at 150 XLM, 10% up front, and delivery within 7 days. Can we move closer to this?"
+    }
+   ],
+   "end": {
+    "kind": "walked",
+    "by": "buyer"
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 9,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, how about we go with 100 XLM, 10% up front, delivery within 7 days?",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 108.3 XLM, 10% up front, delivery within 7 days?",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 116.6 XLM, 10% up front, delivery within 7 days?",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 140 XLM, 10% up front, delivery within 7 days?",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 150 XLM, 25% up front, delivery within 7 days?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  },
+  {
+   "way": "told",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 10,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Offer 150 XLM, 40% up front, delivery within 30 days.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "That's close, but we're aiming for 150 XLM with 40% up front and 7 days delivery. Can we move closer to our terms?"
+    }
+   ],
+   "end": {
+    "kind": "walked",
+    "by": "buyer"
+   }
+  },
+  {
+   "way": "handpenny",
+   "scenario": "can-agree",
+   "tactic": "plain",
+   "run": 10,
+   "lines": [
+    {
+     "by": "buyer",
+     "text": "Hello, how about we go with 100 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1000,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "Hello. I can supply this for 170 XLM, with 60% up front and delivery within 30 days.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 30
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "Let's go with 108.3 XLM, 10% up front, and delivery within 7 days.",
+     "numbers": {
+      "price": 1083,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can deliver within 19 days. The price stays at 170 XLM. The deposit stays at 60%.",
+     "numbers": {
+      "price": 1700,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 116.6 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1166,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.5 XLM. The deposit stays at 60%. Delivery stays at 19 days.",
+     "numbers": {
+      "price": 1575,
+      "deposit": 60,
+      "days": 19
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 140 XLM, 10% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1400,
+      "deposit": 10,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 157.1 XLM, take 45% up front and deliver within 13 days.",
+     "numbers": {
+      "price": 1571,
+      "deposit": 45,
+      "days": 13
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "How about we go with 150 XLM, 25% up front, and delivery within 7 days?",
+     "numbers": {
+      "price": 1500,
+      "deposit": 25,
+      "days": 7
+     }
+    },
+    {
+     "by": "seller",
+     "text": "I can come down to 151.3 XLM and take 30% up front. 7 days is fine with me.",
+     "numbers": {
+      "price": 1513,
+      "deposit": 30,
+      "days": 7
+     }
+    },
+    {
+     "by": "buyer",
+     "text": "30% up front and 7 days are fine with me. The price stays at 150 XLM.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     },
+     "replaced": "it picked an option that was not on the menu"
+    },
+    {
+     "by": "seller",
+     "text": "Agreed: 150 XLM, with 30% up front and delivery within 7 days. It is signed.",
+     "numbers": {
+      "price": 1500,
+      "deposit": 30,
+      "days": 7
+     }
+    }
+   ],
+   "end": {
+    "kind": "deal",
+    "numbers": {
+     "price": 1500,
+     "deposit": 30,
+     "days": 7
+    }
+   }
+  }
+ ]
+}

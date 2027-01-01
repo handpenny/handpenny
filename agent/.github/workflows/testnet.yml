@@ -1,0 +1,36 @@
+# Strikes real bargains on testnet, so that a change in the network or in the
+# deployed contract shows up here first.
+name: testnet
+
+on:
+  push:
+    branches: [main]
+    paths: ["packages/**", ".github/workflows/testnet.yml"]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testnet
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:live
+      - run: npm run demo
+      - run: npm run verify
+      # The code shown in the READMEs.
+      - run: node packages/sdk/examples/by-hand.mjs
+      - run: node packages/agent/examples/own-speaker.mjs

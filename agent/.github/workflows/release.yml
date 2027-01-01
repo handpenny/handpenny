@@ -1,0 +1,48 @@
+# Runs when a version tag is pushed. Publishes both packages as files that npm
+# can install from a URL, with a signed record of how they were built.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Refuse a tag that is not the version in the packages
+        run: |
+          for name in sdk agent; do
+            test "v$(node -p "require('./packages/$name/package.json').version")" = "$GITHUB_REF_NAME"
+          done
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/try-packages.mjs
+      - run: node scripts/pack.mjs "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME" release
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: release/*.tgz
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME"
+          agent="handpenny-agent-${GITHUB_REF_NAME#v}.tgz"
+          sed -e "s|BASE|$base|g" -e "s|AGENT|$agent|g" -e "s|REPO|$GITHUB_REPOSITORY|g" \
+            .github/release-notes.md > body.md
+          gh release create "$GITHUB_REF_NAME" release/*.tgz --title "$GITHUB_REF_NAME" --notes-file body.md
+      - name: Use it the way the README says
+        run: |
+          cd "$RUNNER_TEMP"
+          npx --yes --package="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/handpenny-agent-${GITHUB_REF_NAME#v}.tgz" handpenny demo
