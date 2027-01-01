@@ -1,7 +1,15 @@
 /** What the client does when public servers are having a bad day. Nothing here goes online. */
-import { Asset, Keypair, Operation, rpc, type Transaction } from "@stellar/stellar-sdk";
+import {
+  Asset,
+  Keypair,
+  Operation,
+  rpc,
+  type Transaction,
+  TransactionBuilder,
+} from "@stellar/stellar-sdk";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Handpenny, keypairSigner } from "../src/client.ts";
+import { NoAnswer } from "../src/errors.ts";
 import { TESTNET } from "../src/network.ts";
 
 const ADA = "GBZXN7PIRZGNMHGA7MUUUF4GWPY5AYPV6LY4UV2GL6VJGIQRXFDNMADI";
@@ -21,6 +29,10 @@ const account = (ledger: number) =>
     ],
   }) as never;
 
+/** What a server at this ledger says about the time. */
+const clock = (sequence: number, closeTime: number) =>
+  ({ sequence, closeTime: String(closeTime) }) as never;
+
 /** Run something to its end without living through its waits. */
 async function hurry<T>(work: Promise<T>): Promise<T> {
   work.catch(() => undefined);
@@ -33,14 +45,16 @@ describe("a busy network", () => {
     const handpenny = new Handpenny(TESTNET);
     const ask = vi.spyOn(handpenny.rpc, "getLatestLedger");
     for (let i = 0; i < 6; i++) ask.mockRejectedValueOnce(new Error("503"));
-    ask.mockResolvedValueOnce({ sequence: 7, closeTime: "1800000000" } as never);
+    ask.mockResolvedValueOnce(clock(7, 1_800_000_000));
     expect(await hurry(handpenny.clock())).toEqual({ ledger: 7, now: 1_800_000_000 });
   });
 
   it("is given up on in the end, with a sentence a person can read", async () => {
     const handpenny = new Handpenny(TESTNET);
     vi.spyOn(handpenny.rpc, "getLatestLedger").mockRejectedValue(new Error("503"));
-    await expect(hurry(handpenny.clock())).rejects.toThrow("The Stellar network did not answer.");
+    const failed = await hurry(handpenny.clock()).catch((error: unknown) => error);
+    expect(failed).toBeInstanceOf(NoAnswer);
+    expect(failed).toMatchObject({ message: "The Stellar network did not answer.", detail: "503" });
   });
 
   it("is not asked again when the question was wrong", async () => {
@@ -79,6 +93,7 @@ describe("a transaction that the network loses", () => {
   function sendWhile(look: (looks: number) => object) {
     const handpenny = new Handpenny(TESTNET);
     vi.spyOn(handpenny.rpc, "getLedgerEntries").mockResolvedValue(account(10));
+    vi.spyOn(handpenny.rpc, "getLatestLedger").mockResolvedValue(clock(10, 1_800_000_000));
     const send = vi.spyOn(handpenny.rpc, "sendTransaction");
     send.mockResolvedValue({ status: "PENDING", hash: "ab" } as never);
     let looks = 0;
@@ -110,6 +125,14 @@ describe("a transaction that the network loses", () => {
     await expect(sent).rejects.toThrow("ran out before it was included");
     expect(envelopes()).toHaveLength(3);
   });
+
+  it("has three minutes by the network's clock, whatever this computer's says", async () => {
+    vi.setSystemTime(new Date("2026-12-31"));
+    const { sent, envelopes } = sendWhile(() => done);
+    await sent;
+    const tx = TransactionBuilder.fromXDR(envelopes()[0] ?? "", TESTNET.passphrase) as Transaction;
+    expect(tx.timeBounds).toEqual({ minTime: "0", maxTime: String(1_800_000_000 + 180) });
+  });
 });
 
 describe("a server that is a ledger behind", () => {
@@ -118,6 +141,9 @@ describe("a server that is a ledger behind", () => {
     const handpenny = new Handpenny(TESTNET);
     const { rpc: server } = handpenny;
     const read = vi.spyOn(server, "getLedgerEntries").mockResolvedValue(account(10));
+    vi.spyOn(server, "getLatestLedger")
+      .mockResolvedValueOnce(clock(10, 1_800_000_000))
+      .mockResolvedValue(clock(11, 1_800_000_005));
     const send = vi.spyOn(server, "sendTransaction");
     send.mockResolvedValue({ status: "PENDING", hash: "ab" } as never);
     vi.spyOn(server, "getTransaction").mockResolvedValue({
@@ -144,8 +170,8 @@ describe("a server that is a ledger behind", () => {
   it("is not asked what time it is", async () => {
     const { handpenny } = await justWrote();
     vi.spyOn(handpenny.rpc, "getLatestLedger")
-      .mockResolvedValueOnce({ sequence: 10, closeTime: "1800000000" } as never)
-      .mockResolvedValue({ sequence: 11, closeTime: "1800000005" } as never);
+      .mockResolvedValueOnce(clock(10, 1_800_000_000))
+      .mockResolvedValue(clock(11, 1_800_000_005));
     expect(await hurry(handpenny.clock())).toEqual({ ledger: 11, now: 1_800_000_005 });
   });
 

@@ -28,7 +28,7 @@ import {
   type Table,
   type Terms,
 } from "./contract.ts";
-import { isErrorCode, Refused, TxFailed } from "./errors.ts";
+import { isErrorCode, NoAnswer, Refused, TxFailed } from "./errors.ts";
 import type { Authority, Seals } from "./limits.ts";
 import type { Network } from "./network.ts";
 import { checkOffer, type Offer, type OfferFacts, signOffer } from "./offer.ts";
@@ -82,8 +82,8 @@ export interface Clock {
 
 /** Most we will bid to get into a ledger, in stroops. The network charges less when it is quiet. */
 const INCLUSION_FEE = "10000";
-/** Seconds a transaction stays valid after it is built. */
-const TIMEOUT = 60;
+/** Seconds a transaction stays valid. An owner may have to read it in a wallet first. */
+const TIMEOUT = 180;
 /** Ledgers take five to six seconds. Dividing by five asks for slightly more than needed. */
 const LEDGER_SECS = 5;
 /** RPC servers return at most this many entries at once. */
@@ -122,12 +122,7 @@ async function patiently<T>(ask: () => Promise<T>): Promise<T> {
       // The server's own errors arrive as plain objects, not as `Error`s.
       const { code, message = "" } = error as { code?: unknown; message?: string };
       const ourFault = code === -32600 || code === -32601 || code === -32602;
-      if (ourFault || wait > LONGEST_WAIT) {
-        throw new TxFailed(
-          "The Stellar network did not answer.",
-          `${code ?? ""} ${message}`.trim(),
-        );
-      }
+      if (ourFault || wait > LONGEST_WAIT) throw new NoAnswer(`${code ?? ""} ${message}`.trim());
     }
     await sleep(wait * (0.5 + Math.random()));
   }
@@ -244,12 +239,13 @@ export class Handpenny {
   /** Send ordinary Stellar operations, for example to let an account hold USDC. */
   transact(signer: Signer, operations: xdr.Operation[]): Promise<Receipt> {
     return this.#inTurn(signer, async () => {
-      const draft = new TransactionBuilder(await this.#account(signer.address), {
-        fee: INCLUSION_FEE,
-        networkPassphrase: this.network.passphrase,
-      });
+      const [source, deadline] = await Promise.all([
+        this.#account(signer.address),
+        this.#deadline(),
+      ]);
+      const draft = this.#draft(source, deadline);
       for (const operation of operations) draft.addOperation(operation);
-      return this.#submit(signer, draft.setTimeout(TIMEOUT).build());
+      return this.#submit(signer, draft.build());
     });
   }
 
@@ -523,15 +519,24 @@ export class Handpenny {
     return { envelope, ledger, at: Date.parse(created_at) / 1000, worked };
   }
 
-  #build(source: Account, call: Call) {
-    const { contract = this.network.contract, method, args, auth = [] } = call;
+  /** When a transaction made now runs out. By the network's clock: this computer's may be wrong. */
+  async #deadline(): Promise<number> {
+    return (await this.clock()).now + TIMEOUT;
+  }
+
+  /** An empty transaction. Without a deadline it is only good for simulation. */
+  #draft(source: Account, deadline = 0): TransactionBuilder {
     return new TransactionBuilder(source, {
       fee: INCLUSION_FEE,
       networkPassphrase: this.network.passphrase,
-    })
-      .addOperation(Operation.invokeContractFunction({ contract, function: method, args, auth }))
-      .setTimeout(TIMEOUT)
-      .build();
+      timebounds: { minTime: 0, maxTime: deadline },
+    });
+  }
+
+  #build(source: Account, call: Call, deadline?: number): Transaction {
+    const { contract = this.network.contract, method, args, auth = [] } = call;
+    const invoke = Operation.invokeContractFunction({ contract, function: method, args, auth });
+    return this.#draft(source, deadline).addOperation(invoke).build();
   }
 
   async #simulate(tx: Transaction): Promise<Simulated> {
@@ -571,8 +576,8 @@ export class Handpenny {
 
   /** Returns an error if the transaction failed or ran out, and throws if it was never taken. */
   async #sendOnce(signer: Signer, call: Call): Promise<Sent | Error> {
-    const source = await this.#account(signer.address);
-    const draft = this.#build(source, call);
+    const [source, deadline] = await Promise.all([this.#account(signer.address), this.#deadline()]);
+    const draft = this.#build(source, call, deadline);
     const sim = await this.#simulate(call.like ? this.#build(source, call.like) : draft);
     if (call.creates) this.#allowForOthers(call.creates, sim);
     if (call.like) swapNonces(sim.transactionData, call.like, call);

@@ -29,6 +29,9 @@ A seat file without an agentKey takes the key from HANDPENNY_AGENT_KEY.
 All but raise ask the RPC server of the Stellar Development Foundation, or another
 one for testnet with --rpc <url>.`;
 
+/** A testnet server that is not run by the Stellar Development Foundation. */
+const OTHER_RPC = "https://soroban-rpc.testnet.stellar.gateway.fm";
+
 async function pickSpeaker(name: string, url: string | undefined): Promise<Speaker> {
   if (name === "template") return template;
   if (name === "claude") return (await import("../claude.ts")).claude();
@@ -91,6 +94,11 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+  const { name, message } = error instanceof Error ? error : { name: "", message: String(error) };
+  process.stderr.write(`${message}\n`);
+  // By its name, so that a typing mistake does not load the whole Stellar SDK.
+  if (name === "NoAnswer") {
+    process.stderr.write(`Try again in a minute, or ask somebody else: --rpc ${OTHER_RPC}\n`);
+  }
   process.exitCode = 1;
 });

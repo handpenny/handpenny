@@ -69,6 +69,14 @@ export class TxFailed extends Error {
   }
 }
 
+/** A server stayed silent, or answered every time with an error. Another one may do better. */
+export class NoAnswer extends TxFailed {
+  override name = "NoAnswer";
+  constructor(detail: string) {
+    super("The Stellar network did not answer.", detail);
+  }
+}
+
 export function isErrorCode(code: number): code is ErrorCode {
   return Object.hasOwn(ERRORS, code);
 }

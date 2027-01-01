@@ -12,7 +12,7 @@ buyer agent's key has been turned away. It takes about a minute, and needs Node
 22.18 or later and no keys.
 
 ```sh
-npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.1/handpenny-agent-0.3.1.tgz handpenny demo
+npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.2/handpenny-agent-0.3.2.tgz handpenny demo
 ```
 
 ```text
@@ -104,7 +104,7 @@ choose the numbers, and it can still only sign what today's authority covers.
       "command": "npx",
       "args": [
         "--yes",
-        "--package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.1/handpenny-agent-0.3.1.tgz",
+        "--package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.2/handpenny-agent-0.3.2.tgz",
         "handpenny", "mcp", "--seat", "/full/path/to/buyer.json"
       ]
     }

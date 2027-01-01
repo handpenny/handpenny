@@ -9,7 +9,7 @@ in the browser and in Node 22.18 or later.
 It is not on npm yet. Install it from a release:
 
 ```sh
-npm install https://github.com/handpenny/handpenny-agent/releases/download/v0.3.1/handpenny-sdk-0.3.1.tgz
+npm install https://github.com/handpenny/handpenny-agent/releases/download/v0.3.2/handpenny-sdk-0.3.2.tgz
 ```
 
 ## A whole bargain
@@ -92,7 +92,7 @@ console.log(`Bargain ${id}: ${explorerLink(TESTNET, "tx", hash)}`);
 | `encodeAuthority`, `decodeAuthority` | An authority as one line of text, for pasting |
 | `encodeOffer`, `decodeOffer`, `checkOffer` | A signed offer as one line of text, and every check that can be made without the network |
 | `Handpenny` | The contract. Owners use `open`, `approve`, `revoke`, `deliver`, `accept`, `object`, `claim`, `reclaim`, `proposeSplit` and `settle`. Agents use `offer`, `check`, `rehearse` and `strike`. Anyone can use `mandate`, `bargain`, `counts`, `clock`, `past` and `code` |
-| `Refused`, `TxFailed`, `errorTable` | What went wrong, in one sentence. `Refused` is the contract saying no and has its error code |
+| `Refused`, `TxFailed`, `NoAnswer`, `errorTable` | What went wrong, in one sentence. `Refused` is the contract saying no and has its error code. `NoAnswer` is a server that stays silent |
 | `hashText`, `parseAmount`, `formatAmount`, `split` | The same hashing and rounding the contract uses |
 
 `past` reads any earlier call back from the ledger, with the terms, the slips and

@@ -12,6 +12,14 @@ npx --yes --package=BASE/AGENT handpenny demo
 Each demo writes a receipt. `handpenny verify` checks it against the ledger: the
 contract's code, the seals, both signatures, every slip and where the money went.
 
+New in v0.3.2:
+
+- It works on a computer whose clock is wrong. Before, a clock that was more than a minute
+  slow made every transaction come too late.
+- You have three minutes to approve a transaction in a wallet, and not one.
+- When the server stays silent, the command names another one to try, and the SDK throws
+  `NoAnswer`.
+
 New in v0.3.1:
 
 - `--rpc <url>` runs any command through another RPC server. The demo and `verify` have

@@ -41,7 +41,7 @@ export function mcpServer(seat: OpenSeat): McpServer {
   let theirs: Numbers | undefined;
 
   const server = new McpServer(
-    { name: "handpenny", version: "0.3.1" },
+    { name: "handpenny", version: "0.3.2" },
     { instructions: INSTRUCTIONS },
   );
   const words = (numbers: Numbers) => inWords(numbers, mine.table.step, token);

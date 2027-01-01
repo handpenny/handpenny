@@ -18,7 +18,8 @@
     "test:live": "vitest run --config vitest.live.config.ts",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",
     "demo": "npm run build --silent && node packages/agent/dist/cli/main.js demo",
-    "verify": "npm run build --silent && node packages/agent/dist/cli/main.js verify"
+    "verify": "npm run build --silent && node packages/agent/dist/cli/main.js verify",
+    "handpenny": "npm run build --silent && node packages/agent/dist/cli/main.js"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
