@@ -195,5 +195,6 @@ The same check in Rust is a small crate of its own: [`crates/seal`](https://gith
 |---|---|
 | `Refused` | The contract said no. Has a `code`, a `reason` such as `"NotFunded"`, and a sentence as its `message`. [All of them](../contract/errors.md) |
 | `TxFailed` | The transaction failed for another reason. `detail` has what the network said |
+| `NoAnswer` | The server stayed silent, or answered with an error every time. It is a `TxFailed` too |
 | `PastLimit` | The numbers are past this limit or this authority. Has the `field` |
 | `BadOffer` | The offer is broken, has run out, or does not fit its mandates |

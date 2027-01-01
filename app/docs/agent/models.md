@@ -12,12 +12,14 @@ The agent speaks in plain sentences. It is fast, free and always says the right 
 
 ## Claude
 
+Sign in once with the [ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart), or set `ANTHROPIC_API_KEY`:
+
 ```sh
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+ant auth login
 handpenny demo --speaker claude
 ```
 
-This uses `claude-opus-5-6`, which needs an account with 30-day data retention. If a safety check declines a message by mistake, another Claude model answers in its place.
+This uses `claude-opus-5-6`, which needs an account with 30-day data retention. If a safety check declines a message by mistake, another Claude model answers in its place. So far this is only tested with made-up answers, and not with the real API. If something goes wrong, the agent says its plain sentence instead.
 
 On [the site](https://handpenny.github.io/handpenny-app/) you can enter your own key under "Who does the talking?". It stays in the memory of that browser tab and goes only to Anthropic.
 

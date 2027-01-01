@@ -253,16 +253,23 @@ You need [stellar-cli](https://developers.stellar.org/docs/tools/cli). `--source
 ```sh
 stellar keys generate me --network testnet --fund
 HANDPENNY=CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X
-
-# Read. This sends nothing.
-stellar contract invoke --id $HANDPENNY --network testnet --source-account me --send=no -- counts
-stellar contract invoke --id $HANDPENNY --network testnet --source-account me --send=no -- bargain --id 36
-
-# Release a payment when the time to object is over.
-stellar contract invoke --id $HANDPENNY --network testnet --source-account me -- claim --id 36
-
-# Every function and what it takes.
-stellar contract invoke --id $HANDPENNY --network testnet --source-account me -- --help
 ```
 
-Bargain 36 was paid long ago, so that `claim` is refused with error 30, `BargainClosed`.
+Reading sends nothing:
+
+```sh
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me --send=no -- counts
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me --send=no -- bargain --id 36
+```
+
+This releases a payment when the time to object is over:
+
+```sh
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me -- claim --id 36
+```
+
+Bargain 36 was paid long ago, so it is refused with error 30, `BargainClosed`. This lists every function and what it takes:
+
+```sh
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me -- --help
+```
