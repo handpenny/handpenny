@@ -38,6 +38,13 @@ jobs:
       - run: npm run verify
       # The run that the README describes.
       - run: npm run verify evidence/receipt.json
+      - name: Two agents that meet
+        shell: bash
+        run: |
+          npm run handpenny -- seats
+          npm run handpenny -- serve --seat .handpenny/seller.json > serve.txt &
+          for i in {1..60}; do grep -q "is at http" serve.txt && break; sleep 1; done
+          npm run handpenny -- haggle http://localhost:8787 --seat .handpenny/buyer.json
 
   # The line for people who have Docker and no Node.js. It clones what is on main.
   docker:
