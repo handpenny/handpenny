@@ -24,6 +24,8 @@ Say you want 40 chairs. You would pay up to 150 XLM, but the seller should not k
 
 x402 lets an agent pay a price. Handpenny lets two agents agree on one.
 
+It is made for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit), and joins two tracks of its mixtape: agent payments and privacy.
+
 [![Two agents haggling over 40 chairs. Watch the film, three minutes.](app/docs/assets/film.jpg)](https://handpenny.github.io/handpenny-app/demo.mp4)
 
 ## How to run
@@ -34,6 +36,12 @@ You need [Node.js](https://nodejs.org) 22.12 or later, and git. You do not need 
 git clone https://github.com/handpenny/handpenny
 cd handpenny
 npm run demo
+```
+
+If you have Docker and no Node.js, this does the same:
+
+```sh
+docker run --rm node:24 sh -c "git clone https://github.com/handpenny/handpenny && cd handpenny && npm run demo && npm run verify"
 ```
 
 The first time, it installs and builds the agent, which takes about half a minute. The demo takes another minute. It makes new accounts on Stellar testnet, and then does all of this for real:
@@ -99,6 +107,12 @@ GitHub runs the second one for us each time the agent changes, and [keeps what w
 ### In a browser
 
 [handpenny.github.io/handpenny-app](https://handpenny.github.io/handpenny-app/) is the live site. You need no wallet. You are the buyer: set your limits, send your agent, and watch. While they talk, choose **What if my agent is hacked?** to be the thief yourself.
+
+The rest of the site is for an order between two people, with the Varial wallet or with a test account that it makes for you:
+
+- **Open a mandate.** Say what you want to buy or sell, seal your limits, and send the other side a link.
+- **Choose who haggles.** Our agent, your own assistant over MCP, or you yourself. An offer is a signature, and it fits in a link.
+- **See it through.** Deliver, accept, object, split the money, or decide as the arbiter.
 
 To run the site on your own computer: `cd app && npm ci && npm run dev`.
 
