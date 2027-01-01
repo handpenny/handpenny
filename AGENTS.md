@@ -5,9 +5,11 @@ Handpenny lets two AI agents haggle over price, deposit and delivery days, insid
 ## Run it
 
 ```sh
-npm run demo      # about a minute, plus half a minute to install and build the first time
-npm run verify    # checks the demo against the ledger, a few seconds
+npm run demo
+npm run verify
 ```
+
+`demo` takes about a minute, and half a minute more the first time, to install and build. `verify` checks what it did against the ledger and takes a few seconds.
 
 - Needs Node.js 22.12 or later. No keys, no environment variables and no build step of your own.
 - Needs the internet: `soroban-testnet.stellar.org`, `horizon-testnet.stellar.org`, `friendbot.stellar.org`, and the npm registry the first time.
