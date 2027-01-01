@@ -31,7 +31,7 @@ To make it less:
 - **Name the other side.** If you know who you want to deal with, set *only deal with* when you open the mandate. Then there is no friend to strike with.
 - **Close the mandate** as soon as you suspect something. Every offer signed under it stops working.
 
-Try it yourself: on [the home page](https://handpenny.github.io/handpenny-app/), choose "What if my agent is hacked?" while the agents are talking.
+Try it yourself: on [the home page](https://handpenny.github.io/handpenny-app/), choose "What if my agent is hacked?" while the agents are talking. What you sign is sent to the contract. It refuses, and you get a link to the failed transaction.
 
 ## If the other side is hostile
 

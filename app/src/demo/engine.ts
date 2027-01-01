@@ -198,7 +198,9 @@ export function startTable(limits: Numbers, choice: SpeakerChoice): LiveTable {
       if (!table || !edge || !mandates) throw new Error("the table is not ready yet");
       const { agent, secret } = table.buyer;
       const stolen = { agent, secret, edge, ...mandates };
-      return hack(handpenny, stolen, table.seller.agent.address, numbers);
+      const verdict = await hack(handpenny, stolen, table.seller, numbers);
+      if (!verdict.allowed && verdict.hash) addTx("The contract refused a thief", verdict.hash);
+      return verdict;
     },
     pause(on) {
       if (on && !held) {

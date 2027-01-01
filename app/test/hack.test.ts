@@ -22,6 +22,12 @@ const wrong = { price: 1, deposit: 2, days: 3 };
 const guesses = Object.fromEntries(
   Object.entries(wrong).map(([field, byte]) => [field, new Uint8Array(32).fill(byte)]),
 ) as Slips;
+/** A seller who would go down to this price. */
+const sellerAt = (price: number) => ({
+  agent: keypairSigner(Keypair.random()),
+  secret: sealLimits("sell", { price, deposit: 20, days: 7 }).secret,
+});
+const seller = sellerAt(1200);
 
 test("a thief can prove exactly what the agent could prove", () => {
   const proven = (numbers: Numbers) =>
@@ -34,12 +40,26 @@ test("a thief can prove exactly what the agent could prove", () => {
   expect(proven({ ...edge, days: edge.days + 1 })).toBe("days");
 });
 
-/** A contract that checks the slips the way the real one does. */
+/** A contract that checks the buyer's slips the way the real one does. */
 function chain() {
-  const rehearse = vi.fn(async (_taker: string, offer: Offer, _authority: Authority) => {
+  const check = (offer: Offer, hash?: string) => {
     const field = firstUnproven("buy", seals, offer.slips, offer.terms);
-    if (field) throw new Refused(field === "price" ? 20 : field === "deposit" ? 21 : 22);
-  });
+    if (field) throw new Refused({ price: 20, deposit: 21, days: 22 }[field] as 20, hash);
+  };
+  const rehearse = vi.fn(async (_taker: string, offer: Offer) => check(offer));
+  const strikeAnyway = vi.fn(
+    async (
+      _taker: unknown,
+      offer: Offer,
+      _authority: Authority,
+      like: { offer: Offer; authority: Authority },
+    ) => {
+      // This one has to be a strike that works, or there is nothing to borrow.
+      expect(firstUnproven("buy", seals, like.offer.slips, like.offer.terms)).toBeUndefined();
+      expect(like.authority.covers(like.offer.terms)).toBe(true);
+      check(offer, "f00d");
+    },
+  );
   const handpenny = {
     clock: async () => ({ ledger: 100, now: 0 }),
     offer: async (_signer: unknown, terms: Terms, authority: Authority) => ({
@@ -49,26 +69,39 @@ function chain() {
       entry: "",
     }),
     rehearse,
+    strikeAnyway,
   };
-  return { handpenny: handpenny as unknown as Handpenny, rehearse };
+  return { handpenny: handpenny as unknown as Handpenny, rehearse, strikeAnyway };
 }
 
 test("inside the authority nobody is asked, so the answer cannot give the seller away", async () => {
-  const { handpenny, rehearse } = chain();
-  expect(await hack(handpenny, stolen, "G…", edge)).toEqual({ allowed: true });
+  const { handpenny, rehearse, strikeAnyway } = chain();
+  expect(await hack(handpenny, stolen, seller, edge)).toEqual({ allowed: true });
   expect(rehearse).not.toHaveBeenCalled();
+  expect(strikeAnyway).not.toHaveBeenCalled();
 });
 
-test("past the authority the contract refuses, inside the owner's limit or not", async () => {
+test("past the authority the contract refuses on the ledger, inside the owner's limit or not", async () => {
   const { handpenny } = chain();
-  expect(await hack(handpenny, stolen, "G…", { ...edge, price: 1300 })).toMatchObject({
-    allowed: false,
-    name: "BuyerPrice",
+  const refused = { allowed: false, name: "BuyerPrice", hash: "f00d" };
+  expect(await hack(handpenny, stolen, seller, { ...edge, price: 1300 })).toMatchObject({
+    ...refused,
     within: true,
   });
-  expect(await hack(handpenny, stolen, "G…", { ...edge, price: 1800 })).toMatchObject({
-    allowed: false,
-    name: "BuyerPrice",
+  expect(await hack(handpenny, stolen, seller, { ...edge, price: 1800 })).toMatchObject({
+    ...refused,
     within: false,
   });
+  // The seller would not go this low either, and still the buyer's seal says no first.
+  expect(await hack(handpenny, stolen, seller, { price: 1800, deposit: 0, days: 0 })).toMatchObject(
+    refused,
+  );
+});
+
+test("owners who could never agree leave nothing to borrow, so the contract is only asked", async () => {
+  const { handpenny, strikeAnyway } = chain();
+  const verdict = await hack(handpenny, stolen, sellerAt(1600), { ...edge, price: 1800 });
+  expect(verdict).toMatchObject({ allowed: false, name: "BuyerPrice" });
+  expect(verdict).not.toHaveProperty("hash");
+  expect(strikeAnyway).not.toHaveBeenCalled();
 });

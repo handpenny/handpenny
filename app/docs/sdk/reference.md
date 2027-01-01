@@ -8,13 +8,14 @@ import { Handpenny, TESTNET } from "@handpenny/sdk";
 const handpenny = new Handpenny(TESTNET);
 ```
 
-`TESTNET` has the contract's address, the RPC server and the block explorer. To use your own deployment, pass an object with the same fields:
+`TESTNET` has the contract's address, the servers and the block explorer. To use your own deployment, pass an object with the same fields:
 
 ```ts
 interface Network {
   name: string;
   passphrase: string;
   rpcUrl: string;
+  horizonUrl: string; // remembers transactions that the RPC server has forgotten
   contract: string;
   explorer: string; // without a slash at the end
 }
@@ -71,6 +72,7 @@ const authority = Authority.grant(secret, { price: 1250, deposit: 25, days: 18 }
 | `handpenny.check(offer)` | Read both mandates and check the offer against them. Returns who signed it and when it runs out |
 | `handpenny.rehearse(taker, offer, authority)` | Ask the contract if it would strike this. Sends nothing, costs nothing. `taker` is an address |
 | `handpenny.strike(taker, offer, authority)` | Strike it. Returns `{ id, hash, ledger, fee }`. `taker` signs and pays the fee |
+| `handpenny.strikeAnyway(taker, offer, authority, like)` | Send it even if the contract will refuse, so that the refusal is on the ledger. `like` is an `{ offer, authority }` between the same mandates that would work |
 | `encodeOffer(offer)`, `decodeOffer(text)` | An offer as one line of text, and back. Decoding does not check the signature |
 | `readOffer(offer, where)` | Check the signature only |
 | `checkOffer(offer, context)` | What `check` does, for when you already have the mandates |
@@ -149,7 +151,19 @@ None of these needs a key.
 | `isOpen(bargain)` | `true` while money is still held |
 | `sameTable(a, b)` | `true` if two mandates can meet |
 
-`handpenny.fund(address)` gives an account 10,000 test XLM from Friendbot. It only works on the test network.
+`handpenny.fund(address)` gives an account 10,000 test XLM from Friendbot. It only works on the test network. `handpenny.transact(signer, operations)` sends ordinary Stellar operations. An owner needs one of those to hold a token like USDC.
+
+Many servers answer at one address, and some are a ledger behind the others. After you have written something, these wait for a server that has seen it.
+
+## Checking the past
+
+Anyone can check a bargain that others struck, or a theft that failed.
+
+| | |
+|---|---|
+| `handpenny.past(hash)` | A call to a contract, read back from the ledger: who sent it, what it was called with and whether it worked. For a strike, also the terms, the slips and everyone whose signature on them is good |
+| `handpenny.code()` | The SHA-256 of the code the contract runs, worked out from the code. Compare it with `WASM_HASH` |
+| `firstUnproven(side, seals, slips, numbers)` | The first number that its slip does not prove, or `undefined` if all three are good |
 
 ## Money and text
 

@@ -82,14 +82,23 @@ export interface TableState {
 
 export type Verdict =
   | { allowed: true }
-  | { allowed: false; message: string; code: number; name: string; within: boolean };
+  | {
+      allowed: false;
+      message: string;
+      code: number;
+      name: string;
+      /** The owner would have agreed to this, but never told the agent so. */
+      within: boolean;
+      /** The refused transaction, if it was sent. */
+      hash?: string;
+    };
 
 /** What the page can do with a running table. */
 export interface LiveTable {
   subscribe(changed: () => void): () => void;
   get(): TableState;
   answer(answer: Answer): void;
-  /** Steal the agent's key and sign these numbers. Nothing is sent, the contract is only asked. */
+  /** Steal the agent's key, sign these numbers and try to strike them. */
   hack(numbers: Numbers): Promise<Verdict>;
   /** Hold the conversation while the visitor looks at something else. */
   pause(on: boolean): void;

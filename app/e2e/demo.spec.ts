@@ -9,9 +9,11 @@ test("the table on the home page", async ({ someone }) => {
 
   await test.step("a thief with the agent's key gets nothing past its authority", async () => {
     await visitor.getByRole("button", { name: "What if my agent is hacked?" }).click();
-    await visitor.getByRole("button", { name: "Sign it and ask the contract" }).click();
-    await expect(visitor.getByText("Refused.")).toBeVisible();
+    await visitor.getByRole("button", { name: "Sign it and send it to the contract" }).click();
+    await expect(visitor.getByText("Refused.")).toBeVisible({ timeout: 90_000 });
     await expect(visitor.getByText("BuyerPrice")).toBeVisible();
+    const proof = visitor.getByRole("link", { name: "Your attempt is on the ledger" });
+    await expect(proof).toHaveAttribute("href", /\/tx\/[0-9a-f]{64}$/);
     await accessible(visitor);
     await visitor.getByRole("button", { name: "Back to the haggling" }).click();
   });

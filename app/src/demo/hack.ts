@@ -3,8 +3,10 @@
  *
  * They have its key, so their signature is good. They have its slips, so
  * anything inside today's authority is proven. For anything past it they have
- * nothing better than a guess. The accomplice on the other side can be anyone.
+ * nothing better than a guess. The seller is in on it, and takes whatever they
+ * sign, so the attempt ends up on the ledger.
  */
+import type { Owner } from "@handpenny/agent";
 import {
   Authority,
   type AuthSigner,
@@ -21,7 +23,7 @@ import { inside, type Verdict } from "./state.ts";
 
 export interface Stolen {
   agent: AuthSigner;
-  /** The buyer's secret stays here. It is only used to make the slips the agent already had. */
+  /** The thief does not get this. It makes the slips the agent already had. */
   secret: OwnerSecret;
   edge: Numbers;
   buy: number;
@@ -45,11 +47,11 @@ export function bestSlips({ secret, edge }: Stolen, numbers: Numbers, guesses: S
   return { price: best("price"), deposit: best("deposit"), days: best("days") };
 }
 
-/** Sign the numbers with the stolen key, and ask the contract if it would strike them. */
+/** Sign the numbers with the stolen key, and have the seller's agent strike them. */
 export async function hack(
   handpenny: Handpenny,
   stolen: Stolen,
-  accomplice: string,
+  seller: Pick<Owner, "agent" | "secret">,
   numbers: Numbers,
 ): Promise<Verdict> {
   // No need to ask. The owner allowed this much, so a thief gets it too. And the
@@ -57,15 +59,33 @@ export async function hack(
   if (inside(numbers, stolen.edge)) return { allowed: true };
 
   const { ledger } = await handpenny.clock();
-  const terms = { buy: stolen.buy, sell: stolen.sell, ...numbers };
-  const signed = await handpenny.offer(stolen.agent, terms, guess("buy", numbers), ledger + 20);
+  const sign = (wanted: Numbers, authority: Authority) => {
+    const terms = { buy: stolen.buy, sell: stolen.sell, ...wanted };
+    return handpenny.offer(stolen.agent, terms, authority, ledger + 20);
+  };
+  const signed = await sign(numbers, guess("buy", numbers));
   const offer: Offer = { ...signed, slips: bestSlips(stolen, numbers, signed.slips) };
+  // The contract looks at the buyer's seals first, so these never matter.
+  const taking = guess("sell", numbers);
+  const { agent, secret } = seller;
+  const meeting = secret.limits;
   try {
-    await handpenny.rehearse(accomplice, offer, guess("sell", numbers));
+    if (inside(meeting, stolen.secret.limits)) {
+      // A transaction has to list what it will touch, and a refusal comes too
+      // early to find out. A bargain both owners would strike has the same list.
+      const like = {
+        offer: await sign(meeting, Authority.grant(stolen.secret, meeting)),
+        authority: Authority.grant(secret, meeting),
+      };
+      await handpenny.strikeAnyway(agent, offer, taking, like);
+    } else {
+      await handpenny.rehearse(agent.address, offer, taking);
+    }
     return { allowed: true };
   } catch (error) {
     if (!(error instanceof Refused)) throw error;
+    const { message, code, reason: name, hash } = error;
     const within = inside(numbers, stolen.secret.limits);
-    return { allowed: false, message: error.message, code: error.code, name: error.reason, within };
+    return { allowed: false, message, code, name, within, ...(hash && { hash }) };
   }
 }

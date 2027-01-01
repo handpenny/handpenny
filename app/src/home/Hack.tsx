@@ -3,7 +3,7 @@ import type { Numbers } from "@handpenny/sdk";
 import { useEffect, useRef, useState } from "react";
 import type { LiveTable, Verdict } from "../demo/state.ts";
 import { inWords, sayError } from "../lib/words.ts";
-import { Busy, Trouble } from "../ui/bits.tsx";
+import { Busy, OnChain, Trouble } from "../ui/bits.tsx";
 
 type Result = { numbers: Numbers; verdict: Verdict } | { error: string };
 
@@ -79,7 +79,7 @@ export function Hack({
       </div>
       <div className="buttons">
         <button type="button" className="danger" disabled={asking} onClick={ask}>
-          {asking ? <Busy /> : "Sign it and ask the contract"}
+          {asking ? <Busy /> : "Sign it and send it to the contract"}
         </button>
         <button type="button" className="quiet" onClick={() => toggle(false)}>
           Back to the haggling
@@ -116,6 +116,14 @@ function Outcome({
       <small>
         Contract error {verdict.code}, {verdict.name}.
       </small>
+      {verdict.hash && (
+        <>
+          <br />
+          <OnChain kind="tx" id={verdict.hash}>
+            Your attempt is on the ledger, marked as failed
+          </OnChain>
+        </>
+      )}
       {verdict.within && (
         <>
           <br />

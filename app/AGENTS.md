@@ -19,7 +19,7 @@ src/home/                   the home page
 src/demo/
   state.ts                  what the table shows. No Stellar code, so the page loads fast
   engine.ts                 runs four accounts, two mandates and two agents
-  hack.ts                   signs a stolen offer and asks the contract
+  hack.ts                   signs a stolen offer and sends it to the contract
 src/pages/                  Open, Join, Mandate, Offer, Bargain, Chain, Yours
   parts.tsx                 what several pages share
 src/lib/
